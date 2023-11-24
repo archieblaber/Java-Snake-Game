@@ -1,5 +1,5 @@
 # Snake Game
-![alt text](assets/Snake-Pic.png)
+![alt text](Assets/Snake-Pic.png)
 
 ## Description
 Snake is a classic arcade game originating in the 1970s
@@ -14,12 +14,12 @@ functionality implementation.
 
 ## Activity Diagram
 This is an activity diagram for the game logic.
-![alt text](assets/Activity Diagram.png)
+![alt text](Assets/Activity Diagram.png)
 
 ## Initial Class Diagram
 This is a class diagram I made based on the initial
 state of the program.
-![alt text](assets/Initial Class Diagram.png)
+![alt text](Assets/Initial Class Diagram.png)
 
 ## Revised Class Diagram
 This is the revised class diagram I made, I am not 
@@ -27,6 +27,6 @@ sure on all the details of the implementation of
 certain classesso I have left spaces which
 I will be filling in, in milestone 2 to keep the
 class diagram updated.
-![alt text](assets/Initial Class Diagram.png)
+![alt text](Assets/Initial Class Diagram.png)
 
 
