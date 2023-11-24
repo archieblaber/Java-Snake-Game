@@ -27,6 +27,6 @@ sure on all the details of the implementation of
 certain classesso I have left spaces which
 I will be filling in, in milestone 2 to keep the
 class diagram updated.
-![alt text](Assets/Initial Class Diagram.png)
+![alt text](Assets/Revised Class Diagram.png)
 
 
