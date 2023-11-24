@@ -39,10 +39,10 @@ public class Play extends MyFrame
 		g.drawImage(background, 0, 0, null);
 
 		// Ákveða stöðu leiksins.
-		if (mySnake.l)
+		if (mySnake.notEnd)
 		{
 			mySnake.draw(g);
-			if (food.l)
+			if (food.notEnd)
 			{
 				food.draw(g);
 				food.eaten(mySnake);
