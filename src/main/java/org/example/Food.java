@@ -2,10 +2,8 @@ package org.example;
 
 import java.awt.Graphics;
 import java.util.Random;
-import java.awt.Graphics2D;
-import java.awt.Image;
 
-public class Food extends MyFrame.SnakeObject
+public class Food extends SnakeObject
 {
 
 	private static final long serialVersionUID = -3641221053272056036L;
@@ -13,7 +11,7 @@ public class Food extends MyFrame.SnakeObject
 
 
 	public Food()	{
-		this.l = true;
+		this.active = true;
 
 		this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
 
@@ -24,10 +22,10 @@ public class Food extends MyFrame.SnakeObject
 		this.y = (int) (Math.random() * (560 - h - 40));
 	}
 
-	public void eaten(MyFrame.MySnake mySnake)	{
+	public void eaten(MySnake mySnake)	{
 
-		if (mySnake.getRectangle().intersects(this.getRectangle()) && l && mySnake.l)		{
-			this.l = false;
+		if (mySnake.getRectangle().intersects(this.getRectangle()) && active && mySnake.active)		{
+			this.active = false;
 			mySnake.changeLength(mySnake.getLength() + 1);
 			mySnake.score += 521;
 		}
