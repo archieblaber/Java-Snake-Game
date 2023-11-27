@@ -1,6 +1,6 @@
 package org.example;
 
-import java.awt.Graphics;
+import java.awt.*;
 import java.util.Random;
 
 public class Food extends SnakeObject
@@ -30,9 +30,10 @@ public class Food extends SnakeObject
 			mySnake.score += 521;
 		}
 	}
-	@Override
+
 	public void draw(Graphics g)
 	{
 		g.drawImage(i, x, y, null);
 	}
+
 }

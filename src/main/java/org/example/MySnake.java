@@ -129,7 +129,6 @@ public class MySnake extends SnakeObject implements movable
 
     }
 
-    @Override
     public void draw(Graphics g)
     {
         outofBounds();

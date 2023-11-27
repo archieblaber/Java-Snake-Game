@@ -13,8 +13,6 @@ public abstract class SnakeObject
     public boolean active;
 
 
-    public abstract void draw(Graphics g);
-
     public Rectangle getRectangle()
     {
         return new Rectangle(x, y, w, h);
