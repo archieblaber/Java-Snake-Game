@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="f67c6a34-2ea1-4f90-a31e-363ea929fdb1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../CW1.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../dms-coursework.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/1629702755362_84a39ede3284dfcaa71703c98647a8f5.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/2294056ad1aa7e15ed1f2337507fa19e.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/Food.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/GameUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/ImageUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/Main.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MusicPlayer$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MusicPlayer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MyFrame$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MyFrame$MySnake.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MyFrame$MyThread.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MyFrame$SnakeObject.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/MyFrame.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/Paddle.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/Play.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/Snake.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/UI-background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/UI-background2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/a4229a483cf76e0b5458450c2e591ff3--d-texture-paint-texture.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/end.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-apple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-banana.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-blueberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-cherry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-durian.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-grape.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-grapefruit.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-kiwi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-lemon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-litchi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-mango.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-orange.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-peach.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-pear.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-pineapple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-pitaya.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-strawberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/food-watermelon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/frogger.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/game-scene-01.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/in-snake-head-clipart-snake-head-cartoon-11562915033zdtswr66u1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/jl1.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/jlayer1.0.1.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/kindpng_2287331.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/kindpng_4091760.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/movable.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/snake-body.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/snake-graphics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/snake-head-right.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/snake-logo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/snake_sprites.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/example/wp3906260.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/CW1/module-info.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/1629702755362_84a39ede3284dfcaa71703c98647a8f5.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/2294056ad1aa7e15ed1f2337507fa19e.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/Food.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/GameUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/ImageUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/Main.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MusicPlayer$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MusicPlayer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MyFrame$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MyFrame$MyThread.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MyFrame$SnakeObject.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MyFrame.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MyFrame_structure.puml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/MySnake.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/Paddle.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/Play.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/UI-background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/UI-background2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/a4229a483cf76e0b5458450c2e591ff3--d-texture-paint-texture.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/end.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-apple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-banana.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-blueberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-cherry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-durian.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-grape.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-grapefruit.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-kiwi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-lemon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-litchi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-mango.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-orange.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-peach.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-pear.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-pineapple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-pitaya.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-strawberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/food-watermelon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/frogger.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/game-scene-01.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/in-snake-head-clipart-snake-head-cartoon-11562915033zdtswr66u1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/jl1.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/jlayer1.0.1.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/kindpng_2287331.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/kindpng_4091760.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/movable.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/snake-body.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/snake-graphics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/snake-head-right.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/snake-logo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/snake_sprites.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/example/wp3906260.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../out/production/dms-coursework/module-info.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/1629702755362_84a39ede3284dfcaa71703c98647a8f5.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/2294056ad1aa7e15ed1f2337507fa19e.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/Food.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/GameUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/ImageUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/MusicPlayer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/MyFrame.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/MyFrame_structure.puml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/MySnake.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/Paddle.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/Play.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/UI-background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/UI-background2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/a4229a483cf76e0b5458450c2e591ff3--d-texture-paint-texture.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/end.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-apple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-banana.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-blueberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-cherry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-durian.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-grape.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-grapefruit.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-kiwi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-lemon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-litchi.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-mango.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-orange.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-peach.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-pear.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-pineapple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-pitaya.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-strawberry.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/food-watermelon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/frogger.mp3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/game-scene-01.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/in-snake-head-clipart-snake-head-cartoon-11562915033zdtswr66u1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/jl1.0.1.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/jlayer1.0.1.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/kindpng_2287331.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/kindpng_4091760.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/movable.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/snake-body.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/snake-graphics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/snake-head-right.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/snake-logo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/snake_sprites.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/example/wp3906260.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/module-info.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4
+}]]></component>
+  <component name="ProjectId" id="2YlcbiTrqcKv3MztX7fCmO2rBmQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "issue-4",
+    "last_opened_file_path": "/Users/archieblaber/Documents/COMP2013/CW1/dms-coursework/src",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f67c6a34-2ea1-4f90-a31e-363ea929fdb1" name="Changes" comment="" />
+      <created>1701103679808</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1701103679808</updated>
+      <workItem from="1701103680846" duration="65000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
