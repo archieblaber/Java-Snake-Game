@@ -24,14 +24,6 @@ public class FoodModel extends SnakeObject {
         this.x = (int) (Math.random() * (870 - w + 10));
         this.y = (int) (Math.random() * (560 - h - 40));
     }
-    public void hasEatenFood(MySnake mySnake)	{
-
-        if (mySnake.getRectangle().intersects(this.getRectangle()) && active && mySnake.active)		{
-            this.active = false;
-            mySnake.changeLength(mySnake.getLength() + 1);
-            mySnake.score += 521;
-        }
-    }
     public Rectangle getRectangle()
     {
         return new Rectangle(x, y, w, h);

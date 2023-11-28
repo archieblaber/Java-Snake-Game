@@ -1,5 +1,5 @@
 # Snake Game
-![alt text](Assets/Snake-Pic.png)
+![alt text](Assets/snake-pic.png)
 
 ## Description
 Snake is a classic arcade game originating in the 1970s

@@ -65,6 +65,15 @@ public class SnakeModel {
     private int speed_XY;
     private int length;
     private int num; // ?
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
     public int score = 0;
 
     int x;
@@ -73,9 +82,17 @@ public class SnakeModel {
     int w;
     int h;
 
-    private static final BufferedImage IMG_SNAKE_HEAD = (BufferedImage) ImageUtil.images.get("snake-head-right");
+    public static final BufferedImage IMG_SNAKE_HEAD = (BufferedImage) ImageUtil.images.get("snake-head-right");
 
     public static List<Point> bodyPoints = new LinkedList<>();
+
+    public static BufferedImage getNewImgSnakeHead() {
+        return newImgSnakeHead;
+    }
+
+    public static void setNewImgSnakeHead(BufferedImage newImgSnakeHead) {
+        SnakeModel.newImgSnakeHead = newImgSnakeHead;
+    }
 
     private static BufferedImage newImgSnakeHead;
     boolean up, down, left, right = true;
@@ -120,7 +137,7 @@ public class SnakeModel {
         this.length = length;
     }
 
-    private boolean checkNotOOB() {
+    public boolean checkNotOOB() {
         boolean xOut = (x <= 0 || x >= (870 - w));
         boolean yOut = (y <= 40 || y >= (560 - h));
         return !xOut && !yOut; // double check

@@ -6,9 +6,11 @@ import java.awt.image.BufferedImage;
 public class GameController {
 
     SnakeModel snakeModel;
+    FoodModel foodModel;
 
     public GameController() {
         SnakeModel snakeModel = new SnakeModel(100, 100);
+        FoodModel foodModel = new FoodModel();
 
     }
 
@@ -35,6 +37,19 @@ public class GameController {
         snakeModel.setActive(snakeModel.checkNotEatenBody());
     }
 
+    public void isOOB() {
+        snakeModel.setActive(snakeModel.checkNotOOB());
+    }
+
+    public void hasEatenFood()	{
+
+        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active)		{
+            foodModel.active = false;
+            snakeModel.setLength(snakeModel.getLength() + 1);
+            snakeModel.setScore(snakeModel.getScore() + 521);
+        }
+    }
+
     public void keyPressed(KeyEvent e)
     {
         // athugaðu lykilinn
@@ -48,7 +63,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    newImgSnakeHead = (BufferedImage) GameUtil.rotateImage(IMG_SNAKE_HEAD, -90);
+                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
@@ -60,7 +75,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    newImgSnakeHead = (BufferedImage) GameUtil.rotateImage(IMG_SNAKE_HEAD, 90);
+                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
@@ -72,7 +87,7 @@ public class GameController {
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
 
-                    newImgSnakeHead = (BufferedImage) GameUtil.rotateImage(IMG_SNAKE_HEAD, -180);
+                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
 
                 }
                 break;
@@ -85,7 +100,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
 
-                    newImgSnakeHead = IMG_SNAKE_HEAD;
+                    SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
 
             default:
