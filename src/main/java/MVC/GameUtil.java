@@ -1,4 +1,4 @@
-package org.example;
+package MVC;
 
 import java.awt.Graphics2D;
 import java.awt.Image;

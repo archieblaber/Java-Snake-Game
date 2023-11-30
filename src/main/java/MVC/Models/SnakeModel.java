@@ -1,4 +1,6 @@
-package org.example;
+package MVC.Models;
+
+import MVC.ImageUtil;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

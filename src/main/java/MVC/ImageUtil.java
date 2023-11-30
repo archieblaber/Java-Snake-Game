@@ -1,4 +1,4 @@
-package org.example;
+package MVC;
 
 import java.awt.Image;
 import java.util.HashMap;

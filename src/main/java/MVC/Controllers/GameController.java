@@ -1,4 +1,8 @@
-package org.example;
+package MVC.Controllers;
+
+import MVC.GameUtil;
+import MVC.Models.FoodModel;
+import MVC.Models.SnakeModel;
 
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;

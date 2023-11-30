@@ -1,4 +1,7 @@
-package org.example;
+package MVC.Models;
+
+import MVC.ImageUtil;
+import MVC.SnakeObject;
 
 import java.awt.*;
 import java.util.Random;
