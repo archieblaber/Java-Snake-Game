@@ -1,9 +1,18 @@
 package MVC.Controllers;
 
+import MVC.Food;
 import MVC.GameUtil;
 import MVC.Models.FoodModel;
 import MVC.Models.SnakeModel;
+import MVC.Views.FoodView;
 import MVC.Views.GameView;
+import MVC.Views.SnakeView;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
@@ -13,12 +22,39 @@ public class SnakeController {
     FoodModel foodModel;
 
     GameView gameView;
+    SnakeView snakeView;
+    FoodView foodView;
 
-    public SnakeController(SnakeModel snakeModel, FoodModel foodModel, GameView gameView) {
+    public SnakeController(SnakeModel snakeModel, FoodModel foodModel, GameView gameView, SnakeView snakeView) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
         this.gameView = gameView;
+        this.snakeView = snakeView;
 
+    }
+
+    public void paint(GraphicsContext g)
+    {
+        g.drawImage(SnakeModel.background, 0, 0);
+
+        // Ákveða stöðu leiksins.
+        if (snakeModel.isActive())
+        {
+            snakeView.draw(g);
+            moveSnake();
+            if (foodModel.isActive())
+            {
+                foodView.draw(g);
+                hasEatenFood();
+            } else
+            {
+                foodModel = new FoodModel();
+            }
+        } else
+        {
+            g.drawImage(snakeModel.fail, 0, 0);
+        }
+        snakeView.drawScore(g);
     }
 
     public void moveSnake()
@@ -70,7 +106,7 @@ public class SnakeController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
+                   // SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
@@ -82,7 +118,7 @@ public class SnakeController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
+                 //   SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
@@ -94,7 +130,7 @@ public class SnakeController {
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
+                //    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
 
                 }
                 break;
@@ -107,7 +143,7 @@ public class SnakeController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
 
-                    SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
+              //      SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
 
             default:

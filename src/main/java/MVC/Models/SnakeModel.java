@@ -3,7 +3,9 @@ package MVC.Models;
 import MVC.ImageUtil;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
+
+import javafx.scene.image.Image;
+
 import java.util.LinkedList;
 import java.util.List;
 
@@ -80,23 +82,37 @@ public class SnakeModel {
 
     int x;
     int y;
+
+    public Image getI() {
+        return i;
+    }
+
+    public void setI(Image i) {
+        this.i = i;
+    }
+
     Image i;
     int w;
     int h;
 
-    public static final BufferedImage IMG_SNAKE_HEAD = (BufferedImage) ImageUtil.images.get("snake-head-right");
+    public static final Image IMG_SNAKE_HEAD = ImageUtil.images.get("snake-head-right");
 
     public static List<Point> bodyPoints = new LinkedList<>();
 
-    public static BufferedImage getNewImgSnakeHead() {
+    public static final Image background = ImageUtil.images.get("UI-background");
+
+    public Image fail = ImageUtil.images.get("game-scene-01");
+
+
+    public static Image getNewImgSnakeHead() {
         return newImgSnakeHead;
     }
 
-    public static void setNewImgSnakeHead(BufferedImage newImgSnakeHead) {
+    public static void setNewImgSnakeHead(Image newImgSnakeHead) {
         SnakeModel.newImgSnakeHead = newImgSnakeHead;
     }
 
-    private static BufferedImage newImgSnakeHead;
+    private static Image newImgSnakeHead;
     boolean up, down, left, right = true;
 
     public boolean isActive() {
@@ -109,14 +125,22 @@ public class SnakeModel {
 
     public boolean active;
 
+    public int getNum() {
+        return num;
+    }
+
+    public void setNum(int num) {
+        this.num = num;
+    }
+
     public SnakeModel(int x, int y)
     {
         this.active = true;
         this.x = x;
         this.y = y;
         this.i = ImageUtil.images.get("snake-body");
-        this.w = i.getWidth(null);
-        this.h = i.getHeight(null);
+        this.w = (int) i.getWidth();
+        this.h = (int) i.getHeight();
 
         this.speed_XY = 5;
         this.length = 1;

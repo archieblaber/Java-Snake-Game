@@ -67,7 +67,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
+               //     SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
@@ -79,7 +79,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
+             //       SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
@@ -91,7 +91,7 @@ public class GameController {
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
 
-                    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
+            //        SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
 
                 }
                 break;
@@ -104,7 +104,7 @@ public class GameController {
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
 
-                    SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
+             //       SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
 
             default:
