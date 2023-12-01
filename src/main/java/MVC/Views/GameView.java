@@ -16,6 +16,8 @@ public class GameView extends Application {
     SnakeModel snakeModel;
     FoodModel foodModel;
     SnakeView snakeView;
+    FoodView foodView;
+    SnakeController snakeController;
 
 
     @Override
@@ -31,7 +33,9 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
-        snakeView = new SnakeView();
+        snakeView = new SnakeView(snakeModel);
+        foodView = new FoodView(foodModel);
+        snakeController = new SnakeController(snakeModel, foodModel, snakeView, foodView);
 
 
 
@@ -52,7 +56,7 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-
+            snakeController.paint(this.g);
 
         }
     }

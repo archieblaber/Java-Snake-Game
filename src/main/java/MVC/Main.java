@@ -7,6 +7,8 @@ import javafx.stage.Stage;
 import static javafx.application.Application.launch;
 
 public class Main extends Application {
+
+    public static Stage primaryStage;
     public static void main(String[] args) {
         launch(args);
 
@@ -15,7 +17,8 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         try {
-            new MenuView().start(stage);
+            primaryStage = stage;
+            new MenuView().start(primaryStage);
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -1,47 +1,37 @@
 package MVC;
 
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.RenderingHints;
-import java.awt.image.BufferedImage;
-import java.net.URL;
+import javafx.scene.image.Image;
 
 import javax.imageio.ImageIO;
+import java.io.IOException;
+import java.io.InputStream;
 
-public class GameUtil
-{
-	public static Image getImage(String imagePath)
-	{
-		URL u = GameUtil.class.getResource(imagePath);
-		BufferedImage i = null;
-		try
-		{
-			i = ImageIO.read(u);
-		} catch (Exception e)
-		{
-			System.err.println("VILLA : FINN EKKI TILTEKNA MYNDIN !\n");
+public class GameUtil {
+
+	public static Image getImage(String imagePath) {
+		try (InputStream stream = GameUtil.class.getResourceAsStream(imagePath)) {
+			if (stream != null) {
+				return new Image(stream);
+			} else {
+				System.err.println("VILLA: FINN EKKI TILTEKNA MYNDIN!\n");
+				return null; // Handle the case where the image is not found
+			}
+		} catch (IOException e) {
+			System.err.println("VILLA: FINN EKKI TILTEKNA MYNDIN!\n");
 			e.printStackTrace();
+			return null;
 		}
-
-		return i;
 	}
 
-	public static Image rotateImage(final BufferedImage bufferedImage, final int degree)
-	{
-	int w = bufferedImage.getWidth();
-	int h = bufferedImage.getHeight();
-	int t = bufferedImage.getColorModel().getTransparency();
+	public static Image rotateImage(final Image image, final double degree) {
+		javafx.scene.canvas.Canvas canvas = new javafx.scene.canvas.Canvas();
+		javafx.scene.canvas.GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
+		canvas.setWidth(image.getWidth());
+		canvas.setHeight(image.getHeight());
 
-	BufferedImage i;
-	Graphics2D graphics2d;
+		graphicsContext.rotate(degree);
+		graphicsContext.drawImage(image, 0, 0);
 
-	(graphics2d = (i = new BufferedImage(w, h, t)).createGraphics()).setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-
-	graphics2d.rotate(Math.toRadians(degree), w / 2, h / 2);
-	graphics2d.drawImage(bufferedImage, 0, 0, null);
-	graphics2d.dispose();
-
-	return i;
-
+		return canvas.snapshot(null, null);
 	}
 }

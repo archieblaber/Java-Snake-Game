@@ -11,7 +11,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="MVC.Controllers.SnakeController"
+            fx:controller="MVC.Views.GameView"
             prefHeight="400.0" prefWidth="600.0">
 
     <ImageView>

@@ -1,6 +1,6 @@
 package MVC.Controllers;
 
-import MVC.Food;
+
 import MVC.GameUtil;
 import MVC.Models.FoodModel;
 import MVC.Models.SnakeModel;
@@ -20,16 +20,14 @@ import java.awt.image.BufferedImage;
 public class SnakeController {
     SnakeModel snakeModel;
     FoodModel foodModel;
-
-    GameView gameView;
     SnakeView snakeView;
     FoodView foodView;
 
-    public SnakeController(SnakeModel snakeModel, FoodModel foodModel, GameView gameView, SnakeView snakeView) {
+    public SnakeController(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
-        this.gameView = gameView;
         this.snakeView = snakeView;
+        this.foodView = foodView;
 
     }
 

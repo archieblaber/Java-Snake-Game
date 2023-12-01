@@ -1,7 +1,6 @@
 package MVC.Views;
 
 import MVC.Controllers.SnakeController;
-import MVC.Food;
 import MVC.ImageUtil;
 import MVC.Models.SnakeModel;
 
@@ -19,7 +18,7 @@ public class SnakeView extends Canvas {
 
     private final SnakeModel snakeModel;
 
-    public SnakeView(SnakeModel snakeModel, SnakeController snakeController ) {
+    public SnakeView(SnakeModel snakeModel) {
         this.snakeModel = snakeModel;
     }
 
