@@ -8,8 +8,15 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
+import MVC.Models.FoodModel;
+import MVC.Models.SnakeModel;
 
 public class GameView extends Application {
+
+    SnakeModel snakeModel;
+    FoodModel foodModel;
+    SnakeView snakeView;
+
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -22,6 +29,13 @@ public class GameView extends Application {
         Canvas canvas = (Canvas) scene.lookup("#canvas");
         GraphicsContext g = canvas.getGraphicsContext2D();
 
+        snakeModel = new SnakeModel(100, 100);
+        foodModel = new FoodModel();
+        snakeView = new SnakeView();
+
+
+
+
         new startGameLoop(g).start();
 
 
@@ -30,7 +44,7 @@ public class GameView extends Application {
     private class startGameLoop extends AnimationTimer {
 
         private final GraphicsContext g;
-        SnakeController snakeController = new SnakeController();
+       // SnakeController snakeController = new SnakeController();
 
         public startGameLoop(GraphicsContext g) {
             this.g = g;
@@ -38,7 +52,7 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            snakeCont
+
 
         }
     }

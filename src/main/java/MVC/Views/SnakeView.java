@@ -12,16 +12,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+
 import java.awt.*;
 
 public class SnakeView extends Canvas {
 
-    private SnakeModel snakeModel;
-    private SnakeController snakeController;
+    private final SnakeModel snakeModel;
 
     public SnakeView(SnakeModel snakeModel, SnakeController snakeController ) {
         this.snakeModel = snakeModel;
-        this.snakeController = snakeController;
     }
 
 
@@ -40,8 +39,6 @@ public class SnakeView extends Canvas {
 
     public void draw(GraphicsContext g)
     {
-        snakeController.isOOB();
-        snakeController.hasEatenBody();
 
         SnakeModel.bodyPoints.add(new Point(snakeModel.getX(), snakeModel.getY()));
 

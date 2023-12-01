@@ -40,6 +40,8 @@ public class SnakeController {
         // Ákveða stöðu leiksins.
         if (snakeModel.isActive())
         {
+            isOOB();
+            hasEatenBody();
             snakeView.draw(g);
             moveSnake();
             if (foodModel.isActive())
