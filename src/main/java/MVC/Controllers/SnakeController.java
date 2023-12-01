@@ -11,10 +11,11 @@ import MVC.Views.SnakeView;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
-import java.awt.event.KeyEvent;
+import javafx.scene.input.KeyEvent;
 import java.awt.image.BufferedImage;
 
 public class SnakeController {
@@ -93,58 +94,50 @@ public class SnakeController {
         }
     }
 
-    public void keyPressed(KeyEvent e)
-    {
+    public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
-        switch (e.getKeyCode())
-        {
-            case KeyEvent.VK_UP:
-                if (!snakeModel.isDown())
-                {
+        KeyCode keyCode = e.getCode();
+
+        switch (keyCode) {
+            case UP:
+                if (!snakeModel.isDown()) {
                     snakeModel.setUp(true);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-
-                   // SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
+                    // SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
-            case KeyEvent.VK_DOWN:
-                if (!snakeModel.isUp())
-                {
+            case DOWN:
+                if (!snakeModel.isUp()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(true);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-
-                 //   SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
+                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
-            case KeyEvent.VK_LEFT:
-                if (!snakeModel.isRight())
-                {
+            case LEFT:
+                if (!snakeModel.isRight()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
-
-                //    SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
-
+                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
                 }
                 break;
 
-            case KeyEvent.VK_RIGHT:
-                if (!snakeModel.isLeft())
-                {
+            case RIGHT:
+                if (!snakeModel.isLeft()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
-
-              //      SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
+                    // SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
+                break;
 
             default:
                 break;

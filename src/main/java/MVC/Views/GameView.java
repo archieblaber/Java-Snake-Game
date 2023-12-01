@@ -24,6 +24,7 @@ public class GameView extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("game-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 560);
+
         stage.setTitle("Snake");
         stage.setScene(scene);
         stage.show();
@@ -36,6 +37,8 @@ public class GameView extends Application {
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
         snakeController = new SnakeController(snakeModel, foodModel, snakeView, foodView);
+
+        scene.setOnKeyPressed(e -> snakeController.keyPressed(e));
 
 
 
