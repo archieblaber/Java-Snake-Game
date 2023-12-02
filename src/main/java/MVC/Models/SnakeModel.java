@@ -165,8 +165,13 @@ public class SnakeModel {
 
     public boolean checkNotOOB() {
         boolean xOut = (x <= 0 || x >= (870 - w));
-        boolean yOut = (y <= 40 || y >= (560 - h));
-        return !xOut && !yOut; // double check
+        boolean yOut = (y <= 0 || y >= (560 - h));
+        if (xOut || yOut) {
+            return false;
+        }
+        else {
+            return true;
+        }
     }
 
     public boolean checkNotEatenBody()
