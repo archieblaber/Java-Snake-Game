@@ -8,4 +8,8 @@ public class MenuController {
     public void startButtonClicked(ActionEvent actionEvent) throws Exception {
         new GameView().start(Main.primaryStage);
     }
+
+    public void exitButtonClicked(ActionEvent actionEvent) {
+        System.exit(0);
+    }
 }
