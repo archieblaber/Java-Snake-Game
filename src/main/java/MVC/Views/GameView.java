@@ -39,8 +39,7 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
-        musicModel = new MusicModel("src/main/resources/frogger.mp3");
-        musicController = new MusicController(musicModel, snakeModel);
+        musicController = new MusicController(snakeModel);
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
 

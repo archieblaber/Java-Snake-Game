@@ -8,8 +8,7 @@ public class MusicController extends Thread{
     private final SnakeModel snakeModel;
     private MusicModel musicModel;
 
-    public MusicController(MusicModel musicModel, SnakeModel snakeModel) {
-        this.musicModel = musicModel;
+    public MusicController(SnakeModel snakeModel) {
         this.snakeModel = snakeModel;
 
     }
@@ -23,7 +22,8 @@ public class MusicController extends Thread{
             {
                 super.run();
                 try {
-                    while(snakeModel.active) {
+                    while(true) {
+                        musicModel = new MusicModel("src/main/resources/frogger.mp3");
                         musicModel.player.play();
                     }
                 } catch (Exception e) {
