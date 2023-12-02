@@ -38,10 +38,4 @@ public class MusicPlayer extends Thread
 	}
 
 
-
-	public static void getMusicPlay(String filename)
-	{
-		MusicPlayer musicPlayer = new MusicPlayer(filename);
-		musicPlayer.play();
-	}
 }

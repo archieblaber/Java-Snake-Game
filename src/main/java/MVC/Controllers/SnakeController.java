@@ -24,6 +24,7 @@ public class SnakeController {
     SnakeView snakeView;
     FoodView foodView;
 
+
     public SnakeController(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
