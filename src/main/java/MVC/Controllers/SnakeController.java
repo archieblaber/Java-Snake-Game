@@ -50,6 +50,7 @@ public class SnakeController {
             } else
             {
                 foodModel = new FoodModel();
+                foodView.changeModel(foodModel);
             }
         } else
         {
