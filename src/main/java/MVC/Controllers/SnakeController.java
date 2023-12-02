@@ -37,11 +37,11 @@ public class SnakeController {
     {
         g.drawImage(SnakeModel.background, 0, 0);
 
+        checkSnakeStatus();
+
         // Ákveða stöðu leiksins.
         if (snakeModel.isActive())
         {
-            isOOB();
-            hasEatenBody();
             snakeView.draw(g);
             moveSnake();
             if (foodModel.isActive())
@@ -79,12 +79,10 @@ public class SnakeController {
 
     }
 
-    public void hasEatenBody() {
-        snakeModel.setActive(snakeModel.checkNotEatenBody());
-    }
-
-    public void isOOB() {
-        snakeModel.setActive(snakeModel.checkNotOOB());
+    public void checkSnakeStatus() {
+        if (!snakeModel.checkNotEatenBody() || !snakeModel.checkNotOOB()) {
+            snakeModel.setActive(false);
+        }
     }
 
     public void hasEatenFood()	{
