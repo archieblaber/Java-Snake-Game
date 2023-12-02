@@ -22,7 +22,7 @@ public class MusicController extends Thread{
             {
                 super.run();
                 try {
-                    while(true) {
+                    while(snakeModel.active) {
                         musicModel = new MusicModel("src/main/resources/frogger.mp3");
                         musicModel.player.play();
                     }

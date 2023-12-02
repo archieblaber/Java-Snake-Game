@@ -55,7 +55,7 @@ public class SnakeController {
             }
         } else
         {
-            g.drawImage(snakeModel.fail, 0, 0);
+            g.drawImage(snakeModel.fail, 0, 0, 870, 560);
         }
         snakeView.drawScore(g);
     }
