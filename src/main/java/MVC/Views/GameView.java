@@ -2,6 +2,7 @@ package MVC.Views;
 
 import MVC.Controllers.MusicController;
 import MVC.Controllers.SnakeController;
+import MVC.Models.GameModel;
 import MVC.Models.MusicModel;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
