@@ -12,6 +12,11 @@ public class FoodView {
         this.foodModel = foodModel;
     }
 
+    public void changeModel(FoodModel foodModel) {
+        this.foodModel = foodModel;
+    }
+
+
 
     public void draw(GraphicsContext g)
     {

@@ -24,6 +24,7 @@ public class SnakeController {
     SnakeView snakeView;
     FoodView foodView;
 
+
     public SnakeController(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
@@ -36,11 +37,11 @@ public class SnakeController {
     {
         g.drawImage(SnakeModel.background, 0, 0);
 
+        checkSnakeStatus();
+
         // Ákveða stöðu leiksins.
         if (snakeModel.isActive())
         {
-            isOOB();
-            hasEatenBody();
             snakeView.draw(g);
             moveSnake();
             if (foodModel.isActive())
@@ -50,10 +51,11 @@ public class SnakeController {
             } else
             {
                 foodModel = new FoodModel();
+                foodView.changeModel(foodModel);
             }
         } else
         {
-            g.drawImage(snakeModel.fail, 0, 0);
+            g.drawImage(snakeModel.fail, 0, 0, 870, 560);
         }
         snakeView.drawScore(g);
     }
@@ -77,12 +79,10 @@ public class SnakeController {
 
     }
 
-    public void hasEatenBody() {
-        snakeModel.setActive(snakeModel.checkNotEatenBody());
-    }
-
-    public void isOOB() {
-        snakeModel.setActive(snakeModel.checkNotOOB());
+    public void checkSnakeStatus() {
+        if (!snakeModel.checkNotEatenBody() || !snakeModel.checkNotOOB()) {
+            snakeModel.setActive(false);
+        }
     }
 
     public void hasEatenFood()	{
