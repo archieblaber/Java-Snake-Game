@@ -1,6 +1,8 @@
 package MVC.Views;
 
+import MVC.Controllers.MusicController;
 import MVC.Controllers.SnakeController;
+import MVC.Models.MusicModel;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -18,6 +20,9 @@ public class GameView extends Application {
     SnakeView snakeView;
     FoodView foodView;
     SnakeController snakeController;
+    MusicModel musicModel;
+    MusicController musicController;
+
 
 
     @Override
@@ -34,9 +39,14 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
+        musicModel = new MusicModel("src/main/resources/frogger.mp3");
+        musicController = new MusicController(musicModel, snakeModel);
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
+
         snakeController = new SnakeController(snakeModel, foodModel, snakeView, foodView);
+
+        musicController.play();
 
         scene.setOnKeyPressed(e -> snakeController.keyPressed(e));
 
