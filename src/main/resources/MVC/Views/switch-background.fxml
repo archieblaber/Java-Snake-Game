@@ -8,9 +8,18 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
+<?import java.net.URL?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <AnchorPane prefHeight="560.0" prefWidth="870.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.MenuController">
 
-    <!-- First Background Image -->
+    <stylesheets>
+        <URL value="@/game.css" />
+    </stylesheets>
+
+    <ImageView fitHeight="560.0" fitWidth="870.0">
+        <Image url="@/background-plain.png" />
+    </ImageView>
 
     <AnchorPane layoutX="20.0" layoutY="80.0" prefHeight="300.0" prefWidth="395.0" style="-fx-background-color: grey;">
         <Canvas fx:id="canvas" height="260" layoutX="20.0" layoutY="20.0" width="355.0" onMouseClicked="#canvas1Clicked"/>
@@ -23,10 +32,8 @@
     </AnchorPane>
 
     <!-- Button to Toggle Background Images -->
-    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" text="Back">
-      <font>
-         <Font size="21.0" />
-      </font></Button>
+    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
+
 
 
 

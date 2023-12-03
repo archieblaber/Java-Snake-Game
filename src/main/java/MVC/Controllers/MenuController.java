@@ -66,4 +66,7 @@ public class MenuController {
         gameModel.changeBackground(GameModel.getBackground2());
 
     }
+
+    public void leaderboardButtonClicked(ActionEvent actionEvent) {
+    }
 }

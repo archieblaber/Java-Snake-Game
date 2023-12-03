@@ -2,8 +2,7 @@ package MVC.Views;
 
 import MVC.Controllers.MenuController;
 import MVC.Controllers.MusicController;
-import MVC.Controllers.SnakeController;
-import MVC.Models.GameModel;
+import MVC.Controllers.GameController;
 import MVC.Models.MusicModel;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -21,7 +20,7 @@ public class GameView extends Application {
     FoodModel foodModel;
     SnakeView snakeView;
     FoodView foodView;
-    SnakeController snakeController;
+    GameController gameController;
     MusicModel musicModel;
     MusicController musicController;
     MenuController menuController;
@@ -47,11 +46,11 @@ public class GameView extends Application {
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
 
-        snakeController = new SnakeController(snakeModel, foodModel, snakeView, foodView);
+        gameController = new GameController(snakeModel, foodModel, snakeView, foodView);
 
         musicController.play();
 
-        scene.setOnKeyPressed(e -> snakeController.keyPressed(e));
+        scene.setOnKeyPressed(e -> gameController.keyPressed(e));
 
 
 
@@ -72,7 +71,7 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            snakeController.paint(this.g);
+            gameController.paint(this.g);
 
         }
     }
