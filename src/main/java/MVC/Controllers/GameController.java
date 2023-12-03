@@ -60,8 +60,13 @@ public class GameController {
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
             this.backButton.setVisible(true);
 
+
         }
         snakeView.drawScore(g);
+    }
+
+    public void writeToCSV() {
+      //  String[] data = {}
     }
 
     public void moveSnake()
@@ -94,7 +99,7 @@ public class GameController {
         if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active)		{
             foodModel.active = false;
             snakeModel.setLength(snakeModel.getLength() + 1);
-            snakeModel.setScore(snakeModel.getScore() + 521);
+            snakeModel.setScore(snakeModel.getScore() + 10);
         }
     }
 
