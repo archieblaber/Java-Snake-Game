@@ -5,9 +5,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.BlurType;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class SettingsView {
+
+    DropShadow borderGlow = new DropShadow(BlurType.THREE_PASS_BOX, Color.WHITE, 30, 0.0, 0, 0);
 
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("switch-background.fxml"));
@@ -25,5 +30,12 @@ public class SettingsView {
 
         g.drawImage(GameModel.getBackground1(), 0, 0, 355, 260);
         g2.drawImage(GameModel.getBackground2(), 0, 0, 355, 260);
+        canvas.setEffect(borderGlow);
     }
+
+    public void draw_glow(Canvas canvasActive, Canvas canvasOther) {
+            canvasActive.setEffect(borderGlow);
+            canvasOther.setEffect(null);
+        }
+
 }

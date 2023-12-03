@@ -16,13 +16,8 @@ public class GameModel {
 
     public static Image currentBackground = background1;
 
-    public void changeCurrentBackground() {
-        if (currentBackground == background1) {
-            currentBackground = background2;
-        }
-        else {
-            currentBackground = background1;
-        }
+    public void changeBackground(Image background) {
+       currentBackground = background;
 
     }
 
