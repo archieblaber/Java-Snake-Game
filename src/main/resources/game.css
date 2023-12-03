@@ -1,0 +1,13 @@
+.button {
+    -fx-font-family: "Press Start 2P Regular";
+    -fx-font-size: 18.0;
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+
+.button:hover {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+}

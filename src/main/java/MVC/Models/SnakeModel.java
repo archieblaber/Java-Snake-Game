@@ -99,7 +99,7 @@ public class SnakeModel {
 
     public static List<Point> bodyPoints = new LinkedList<>();
 
-    public static final Image background = ImageUtil.images.get("UI-background");
+    public static final Image background = ImageUtil.images.get("UI-background2");
 
     public Image fail = ImageUtil.images.get("game-scene-01");
 

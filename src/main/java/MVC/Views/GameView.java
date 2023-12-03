@@ -1,7 +1,8 @@
 package MVC.Views;
 
+import MVC.Controllers.MenuController;
 import MVC.Controllers.MusicController;
-import MVC.Controllers.SnakeController;
+import MVC.Controllers.GameController;
 import MVC.Models.MusicModel;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -19,9 +20,10 @@ public class GameView extends Application {
     FoodModel foodModel;
     SnakeView snakeView;
     FoodView foodView;
-    SnakeController snakeController;
+    GameController gameController;
     MusicModel musicModel;
     MusicController musicController;
+    MenuController menuController;
 
 
 
@@ -29,6 +31,7 @@ public class GameView extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("game-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 560);
+
 
         stage.setTitle("Snake");
         stage.setScene(scene);
@@ -39,15 +42,19 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
-        musicController = new MusicController(snakeModel);
+        
+        musicController = new MusicController();
+        musicController.init(snakeModel);
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
 
-        snakeController = new SnakeController(snakeModel, foodModel, snakeView, foodView);
+        gameController = fxmlLoader.getController();
+        gameController.init(snakeModel, foodModel, snakeView, foodView);
+
 
         musicController.play();
-
-        scene.setOnKeyPressed(e -> snakeController.keyPressed(e));
+        canvas.requestFocus();
+        scene.setOnKeyPressed(e -> gameController.keyPressed(e));
 
 
 
@@ -68,7 +75,7 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            snakeController.paint(this.g);
+            gameController.paint(this.g);
 
         }
     }
