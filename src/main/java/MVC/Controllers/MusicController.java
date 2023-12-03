@@ -5,10 +5,10 @@ import MVC.Models.SnakeModel;
 
 public class MusicController extends Thread{
 
-    private final SnakeModel snakeModel;
+    private SnakeModel snakeModel;
     private MusicModel musicModel;
 
-    public MusicController(SnakeModel snakeModel) {
+    public void init(SnakeModel snakeModel) {
         this.snakeModel = snakeModel;
 
     }

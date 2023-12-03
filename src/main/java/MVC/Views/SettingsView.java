@@ -20,7 +20,7 @@ public class SettingsView {
 
         stage.setTitle("Snake");
         stage.setScene(scene);
-        stage.show();
+
 
         Canvas canvas = (Canvas) scene.lookup("#canvas");
         GraphicsContext g = canvas.getGraphicsContext2D();
@@ -31,6 +31,8 @@ public class SettingsView {
         g.drawImage(GameModel.getBackground1(), 0, 0, 355, 260);
         g2.drawImage(GameModel.getBackground2(), 0, 0, 355, 260);
         canvas.setEffect(borderGlow);
+
+
     }
 
     public void draw_glow(Canvas canvasActive, Canvas canvasOther) {

@@ -1,21 +1,67 @@
 package MVC.Controllers;
 
-import MVC.GameUtil;
-import MVC.Models.FoodModel;
-import MVC.Models.SnakeModel;
 
-import java.awt.event.KeyEvent;
-import java.awt.image.BufferedImage;
+import MVC.Main;
+import MVC.Models.FoodModel;
+import MVC.Models.GameModel;
+import MVC.Models.SnakeModel;
+import MVC.Views.FoodView;
+import MVC.Views.MenuView;
+import MVC.Views.SnakeView;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+
+import java.io.IOException;
 
 public class GameController {
-
+    @FXML
+    public Button backButton;
     SnakeModel snakeModel;
     FoodModel foodModel;
+    SnakeView snakeView;
+    FoodView foodView;
 
-    public GameController() {
-        SnakeModel snakeModel = new SnakeModel(100, 100);
-        FoodModel foodModel = new FoodModel();
 
+    public void init(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
+        this.snakeModel = snakeModel;
+        this.foodModel = foodModel;
+        this.snakeView = snakeView;
+        this.foodView = foodView;
+        this.backButton.setVisible(false);
+
+    }
+
+    public void paint(GraphicsContext g)
+    {
+        g.drawImage(GameModel.currentBackground, 0, 0);
+
+        checkSnakeStatus();
+
+        // Ákveða stöðu leiksins.
+        if (snakeModel.isActive())
+        {
+            snakeView.draw(g);
+            moveSnake();
+            if (foodModel.isActive())
+            {
+                foodView.draw(g);
+                hasEatenFood();
+            } else
+            {
+                foodModel = new FoodModel();
+                foodView.changeModel(foodModel);
+            }
+        } else
+        {
+            g.drawImage(snakeModel.fail, 0, 0, 870, 560);
+            this.backButton.setVisible(true);
+
+        }
+        snakeView.drawScore(g);
     }
 
     public void moveSnake()
@@ -37,12 +83,10 @@ public class GameController {
 
     }
 
-    public void hasEatenBody() {
-        snakeModel.setActive(snakeModel.checkNotEatenBody());
-    }
-
-    public void isOOB() {
-        snakeModel.setActive(snakeModel.checkNotOOB());
+    public void checkSnakeStatus() {
+        if (!snakeModel.checkNotEatenBody() || !snakeModel.checkNotOOB()) {
+            snakeModel.setActive(false);
+        }
     }
 
     public void hasEatenFood()	{
@@ -54,61 +98,60 @@ public class GameController {
         }
     }
 
-    public void keyPressed(KeyEvent e)
-    {
+    public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
-        switch (e.getKeyCode())
-        {
-            case KeyEvent.VK_UP:
-                if (!snakeModel.isDown())
-                {
+        KeyCode keyCode = e.getCode();
+        System.out.println("hi");
+
+        switch (keyCode) {
+            case UP:
+                if (!snakeModel.isDown()) {
                     snakeModel.setUp(true);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-
-               //     SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
+                    // SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
-            case KeyEvent.VK_DOWN:
-                if (!snakeModel.isUp())
-                {
+            case DOWN:
+                if (!snakeModel.isUp()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(true);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-
-             //       SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
+                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
-            case KeyEvent.VK_LEFT:
-                if (!snakeModel.isRight())
-                {
+            case LEFT:
+                if (!snakeModel.isRight()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
-
-            //        SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
-
+                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
                 }
                 break;
 
-            case KeyEvent.VK_RIGHT:
-                if (!snakeModel.isLeft())
-                {
+            case RIGHT:
+                if (!snakeModel.isLeft()) {
                     snakeModel.setUp(false);
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
-
-             //       SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
+                    // SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
+                break;
 
             default:
                 break;
         }
+        e.consume();
+    }
+
+
+    public void backButtonClicked(ActionEvent actionEvent) throws IOException {
+        new MenuView().start(Main.primaryStage);
     }
 }

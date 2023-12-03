@@ -9,14 +9,21 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.canvas.Canvas?>
+<?import java.net.URL?>
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="MVC.Views.GameView"
+            fx:controller="MVC.Controllers.GameController"
             prefHeight="400.0" prefWidth="600.0">
+
+    <stylesheets>
+        <URL value="@/game.css" />
+    </stylesheets>
 
     <ImageView fitHeight="560" fitWidth="870">
         <Image url="@/UI-background.png"/>
     </ImageView>
 
     <Canvas fx:id="canvas" width="870" height="560"/>
+
+    <Button fx:id="backButton" layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
 </AnchorPane>
