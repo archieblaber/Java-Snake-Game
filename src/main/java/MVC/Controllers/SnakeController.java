@@ -1,23 +1,14 @@
 package MVC.Controllers;
 
 
-import MVC.GameUtil;
 import MVC.Models.FoodModel;
 import MVC.Models.GameModel;
 import MVC.Models.SnakeModel;
 import MVC.Views.FoodView;
-import MVC.Views.GameView;
 import MVC.Views.SnakeView;
-
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-
 import javafx.scene.input.KeyEvent;
-import java.awt.image.BufferedImage;
 
 public class SnakeController {
     SnakeModel snakeModel;
