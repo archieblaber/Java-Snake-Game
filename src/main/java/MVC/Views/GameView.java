@@ -1,7 +1,9 @@
 package MVC.Views;
 
+import MVC.Controllers.MenuController;
 import MVC.Controllers.MusicController;
 import MVC.Controllers.SnakeController;
+import MVC.Models.GameModel;
 import MVC.Models.MusicModel;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -22,6 +24,7 @@ public class GameView extends Application {
     SnakeController snakeController;
     MusicModel musicModel;
     MusicController musicController;
+    MenuController menuController;
 
 
 
@@ -39,6 +42,7 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
+        menuController = new MenuController();
         musicController = new MusicController(snakeModel);
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);

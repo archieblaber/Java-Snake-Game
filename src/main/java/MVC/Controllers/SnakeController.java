@@ -3,6 +3,7 @@ package MVC.Controllers;
 
 import MVC.GameUtil;
 import MVC.Models.FoodModel;
+import MVC.Models.GameModel;
 import MVC.Models.SnakeModel;
 import MVC.Views.FoodView;
 import MVC.Views.GameView;
@@ -35,7 +36,7 @@ public class SnakeController {
 
     public void paint(GraphicsContext g)
     {
-        g.drawImage(SnakeModel.background, 0, 0);
+        g.drawImage(GameModel.currentBackground, 0, 0);
 
         checkSnakeStatus();
 
