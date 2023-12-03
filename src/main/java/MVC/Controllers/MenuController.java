@@ -41,6 +41,10 @@ public class MenuController {
         new GameView().start(Main.primaryStage);
     }
 
+    public void exitButtonClicked(ActionEvent actionEvent) {
+        System.exit(0);
+    }
+
     public void backButtonClicked(ActionEvent actionEvent) throws IOException {
         new MenuView().start(Main.primaryStage);
     }
