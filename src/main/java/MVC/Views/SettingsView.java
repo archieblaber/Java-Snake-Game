@@ -2,6 +2,7 @@ package MVC.Views;
 
 import MVC.Controllers.SettingsController;
 import MVC.Models.GameModel;
+import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -11,7 +12,7 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class SettingsView {
+public class SettingsView extends Application {
 
     GameModel gameModel;
 
@@ -22,7 +23,7 @@ public class SettingsView {
     }
 
     public void start(Stage stage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("switch-background.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("settings-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 560);
         SettingsController settingsController = fxmlLoader.getController();
         settingsController.init(gameModel);

@@ -24,3 +24,37 @@
     -fx-border-color: #ffffff;
     -fx-prompt-text-fill: #808080;
 }
+
+.table-view {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header,
+.table-view .column {
+    -fx-font-family: "Press Start 2P Regular";
+    -fx-font-size: 14.0;
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: white;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .column .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+
+.table-view .column-header:hover,
+.table-view .column:hover {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+}

@@ -3,6 +3,7 @@ package MVC.Controllers;
 import MVC.Main;
 import MVC.Models.GameModel;
 import MVC.Views.GameView;
+import MVC.Views.LeaderboardView;
 import MVC.Views.MenuView;
 import MVC.Views.SettingsView;
 import javafx.event.ActionEvent;
@@ -64,7 +65,8 @@ public class MenuController {
     }
 
 
-    public void leaderboardButtonClicked(ActionEvent actionEvent) {
+    public void leaderboardButtonClicked(ActionEvent actionEvent) throws Exception {
+        new LeaderboardView().start(Main.primaryStage);
     }
 
     public void saveButtonClicked(ActionEvent actionEvent) {
