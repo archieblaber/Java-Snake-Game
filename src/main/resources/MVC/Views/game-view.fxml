@@ -12,7 +12,7 @@
 <?import java.net.URL?>
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="MVC.Controllers.MenuController"
+            fx:controller="MVC.Controllers.GameController"
             prefHeight="400.0" prefWidth="600.0">
 
     <stylesheets>
@@ -25,5 +25,5 @@
 
     <Canvas fx:id="canvas" width="870" height="560"/>
 
-    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
+    <Button fx:id="backButton" layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
 </AnchorPane>

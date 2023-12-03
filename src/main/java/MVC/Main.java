@@ -18,6 +18,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
         try {
             primaryStage = stage;
+
             new MenuView().start(primaryStage);
         } catch (Exception e) {
             e.printStackTrace();

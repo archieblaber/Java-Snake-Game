@@ -1,28 +1,37 @@
 package MVC.Controllers;
 
 
+import MVC.Main;
 import MVC.Models.FoodModel;
 import MVC.Models.GameModel;
 import MVC.Models.SnakeModel;
 import MVC.Views.FoodView;
+import MVC.Views.MenuView;
 import MVC.Views.SnakeView;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
+import java.io.IOException;
+
 public class GameController {
+    @FXML
+    public Button backButton;
     SnakeModel snakeModel;
     FoodModel foodModel;
     SnakeView snakeView;
     FoodView foodView;
 
 
-    public GameController(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
+    public void init(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
         this.snakeView = snakeView;
         this.foodView = foodView;
+        this.backButton.setVisible(false);
 
     }
 
@@ -49,6 +58,8 @@ public class GameController {
         } else
         {
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
+            this.backButton.setVisible(true);
+
         }
         snakeView.drawScore(g);
     }
@@ -90,6 +101,7 @@ public class GameController {
     public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
         KeyCode keyCode = e.getCode();
+        System.out.println("hi");
 
         switch (keyCode) {
             case UP:
@@ -135,8 +147,11 @@ public class GameController {
             default:
                 break;
         }
+        e.consume();
     }
 
-    public void backButtonClicked(ActionEvent actionEvent) {
+
+    public void backButtonClicked(ActionEvent actionEvent) throws IOException {
+        new MenuView().start(Main.primaryStage);
     }
 }

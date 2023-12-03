@@ -32,6 +32,7 @@ public class GameView extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("game-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 560);
 
+
         stage.setTitle("Snake");
         stage.setScene(scene);
         stage.show();
@@ -41,15 +42,18 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         foodModel = new FoodModel();
-        menuController = new MenuController();
-        musicController = new MusicController(snakeModel);
+        
+        musicController = new MusicController();
+        musicController.init(snakeModel);
         snakeView = new SnakeView(snakeModel);
         foodView = new FoodView(foodModel);
 
-        gameController = new GameController(snakeModel, foodModel, snakeView, foodView);
+        gameController = fxmlLoader.getController();
+        gameController.init(snakeModel, foodModel, snakeView, foodView);
+
 
         musicController.play();
-
+        canvas.requestFocus();
         scene.setOnKeyPressed(e -> gameController.keyPressed(e));
 
 
