@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class GameController {
@@ -39,11 +40,11 @@ public class GameController {
     {
         g.drawImage(GameModel.currentBackground, 0, 0);
 
-        checkSnakeStatus();
 
         // Ákveða stöðu leiksins.
         if (snakeModel.isActive())
         {
+            checkSnakeStatus();
             snakeView.draw(g);
             moveSnake();
             if (foodModel.isActive())
@@ -54,6 +55,9 @@ public class GameController {
             {
                 foodModel = new FoodModel();
                 foodView.changeModel(foodModel);
+            }
+            if (!snakeModel.isActive()) {
+                writeToCSV();
             }
         } else
         {
@@ -66,7 +70,11 @@ public class GameController {
     }
 
     public void writeToCSV() {
-      //  String[] data = {}
+        try (FileWriter writer = new FileWriter(GameModel.getCsvFilePath(), true)) {
+            writer.append(GameModel.getCurrentPlayer()).append(", ").append(String.valueOf(snakeModel.getScore())).append("\n");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void moveSnake()
