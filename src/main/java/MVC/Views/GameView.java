@@ -75,7 +75,11 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            gameController.paint(this.g);
+            if (!snakeModel.isPaused()) {
+                gameController.paint(this.g);
+            }
+
+
 
         }
     }

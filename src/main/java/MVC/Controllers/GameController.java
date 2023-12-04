@@ -14,6 +14,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -21,6 +22,7 @@ import java.io.IOException;
 public class GameController {
     @FXML
     public Button backButton;
+    public AnchorPane pauseMenu;
     SnakeModel snakeModel;
     FoodModel foodModel;
     SnakeView snakeView;
@@ -33,11 +35,13 @@ public class GameController {
         this.snakeView = snakeView;
         this.foodView = foodView;
         this.backButton.setVisible(false);
+        pauseMenu.setVisible(false);
 
     }
 
     public void paint(GraphicsContext g)
     {
+
         g.drawImage(GameModel.currentBackground, 0, 0);
 
 
@@ -156,6 +160,15 @@ public class GameController {
                     // SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
                 break;
+            case ESCAPE:
+                if (snakeModel.isPaused()) {
+                    snakeModel.setPaused(false);
+                    pauseMenu.setVisible(false);
+                }
+                else {
+                    snakeModel.setPaused(true);
+                    pauseMenu.setVisible(true);
+                }
 
             default:
                 break;

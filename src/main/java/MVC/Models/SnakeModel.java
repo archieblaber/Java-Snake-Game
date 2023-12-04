@@ -115,6 +115,16 @@ public class SnakeModel {
     private static Image newImgSnakeHead;
     boolean up, down, left, right = true;
 
+    public boolean isPaused() {
+        return paused;
+    }
+
+    public void setPaused(boolean paused) {
+        this.paused = paused;
+    }
+
+    boolean paused = false;
+
     public boolean isActive() {
         return active;
     }
