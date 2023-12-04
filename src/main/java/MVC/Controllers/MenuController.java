@@ -3,20 +3,22 @@ package MVC.Controllers;
 import MVC.Main;
 import MVC.Models.GameModel;
 import MVC.Views.GameView;
+import MVC.Views.LeaderboardView;
 import MVC.Views.MenuView;
 import MVC.Views.SettingsView;
 import javafx.event.ActionEvent;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.effect.BlurType;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.effect.Glow;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class MenuController {
     public ImageView backgroundImage1;
@@ -24,15 +26,23 @@ public class MenuController {
     public VBox textContainer;
     public Text text1;
     public Text text2;
-    public Canvas canvas;
-    public Canvas canvas2;
+    public TextField username;
+    public Label savedText;
     GameModel gameModel;
-    SettingsView settingsView;
 
 
-    public MenuController() {
-        this.gameModel = new GameModel();
-        this.settingsView = new SettingsView();
+
+    public void init(GameModel gameModel) {
+        this.gameModel = gameModel;
+
+        if (!Objects.equals(GameModel.getCurrentPlayer(), "Guest")) {
+            username.setText(GameModel.getCurrentPlayer());
+            savedText.setVisible(true);
+        }
+        else {
+            savedText.setVisible(false);
+        }
+
     }
 
 
@@ -45,28 +55,31 @@ public class MenuController {
         System.exit(0);
     }
 
-    public void backButtonClicked(ActionEvent actionEvent) throws IOException {
-        new MenuView().start(Main.primaryStage);
-    }
 
     public void settingsButtonClicked(ActionEvent actionEvent) throws Exception {
-        new SettingsView().start(Main.primaryStage);
+        SettingsView settingsView = new SettingsView();
+        settingsView.init(gameModel);
+        settingsView.start(Main.primaryStage);
+
 
     }
 
-    public void canvas1Clicked(MouseEvent mouseEvent) {
-        settingsView.draw_glow(canvas, canvas2);
-        gameModel.changeBackground(GameModel.getBackground1());
+
+    public void leaderboardButtonClicked(ActionEvent actionEvent) throws Exception {
+        new LeaderboardView().start(Main.primaryStage);
     }
 
-
-
-    public void canvas2Clicked(MouseEvent mouseEvent) {
-        settingsView.draw_glow(canvas2, canvas);
-        gameModel.changeBackground(GameModel.getBackground2());
-
+    public void saveButtonClicked(ActionEvent actionEvent) {
+        GameModel.setCurrentPlayer((username == null) ? "Guest" : username.getText());
+        savedText.setVisible(true);
     }
 
-    public void leaderboardButtonClicked(ActionEvent actionEvent) {
+    public void keyPressed(KeyEvent e) {
+        KeyCode keyCode = e.getCode();
+        if (keyCode == KeyCode.ENTER) {
+            GameModel.setCurrentPlayer((username == null) ? "Guest" : username.getText());
+            savedText.setVisible(true);
+        }
     }
+
 }

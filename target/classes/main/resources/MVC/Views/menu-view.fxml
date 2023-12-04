@@ -22,12 +22,23 @@
         </font>
     </Label>
 
-    <Button layoutX="320.0" layoutY="183.0" mnemonicParsing="false" onAction="#startButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Start"/>
+    <Button layoutX="320.0" layoutY="183.0" mnemonicParsing="false" onAction="#startButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Start" />
 
-    <Button layoutX="320.0" layoutY="250.0" mnemonicParsing="false" onAction="#leaderboardButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Leaderboard"/>
+    <Button layoutX="320.0" layoutY="250.0" mnemonicParsing="false" onAction="#leaderboardButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Leaderboard" />
 
     <Button layoutX="320.0" layoutY="317.0" mnemonicParsing="false" onAction="#settingsButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Settings" />
 
-    <Button layoutX="320.0" layoutY="384.0" mnemonicParsing="false" onAction="#exitButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Exit"/>
+    <Button layoutX="320.0" layoutY="384.0" mnemonicParsing="false" onAction="#exitButtonClicked" prefHeight="60.0" prefWidth="235.0" styleClass="button" text="Exit" />
+
+    <TextField fx:id="username" layoutX="50.0" layoutY="492.0" prefHeight="30.0" prefWidth="202.0" promptText="Enter name" styleClass="text-field" />
+   <Button layoutX="265.0" layoutY="495.0" mnemonicParsing="false" onAction="#saveButtonClicked"   prefHeight="25.0" prefWidth="72.0" styleClass="saveButton" text="Save" />
+   <Label fx:id="savedText" layoutX="57.0" layoutY="466.0" text="Saved!">
+       <font>
+           <Font name="Press Start 2P Regular" size="12.0" />
+       </font>
+   </Label>
+
+
+
 
 </AnchorPane>
