@@ -199,6 +199,14 @@ public class SnakeModel {
         return true;
     }
 
+    public  void reset() {
+        this.setActive(true);
+        this.length = 1;
+        this.num = w / speed_XY;  // Set the default value for num
+        bodyPoints.clear();  // Clear the list of body points
+        newImgSnakeHead = IMG_SNAKE_HEAD;
+    }
+
 
     public Rectangle getRectangle()
     {

@@ -32,4 +32,12 @@ public class MusicController extends Thread{
             }
         }.start();
     }
+
+
+    public void stopMusic() {
+        if (musicModel != null) {
+            musicModel.player.close();
+            System.out.println("HELLO");
+        }
+    }
 }
