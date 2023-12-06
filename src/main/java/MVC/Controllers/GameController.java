@@ -6,14 +6,18 @@ import MVC.Models.FoodModel;
 import MVC.Models.GameModel;
 import MVC.Models.SnakeModel;
 import MVC.Views.FoodView;
+import MVC.Views.GameView;
 import MVC.Views.MenuView;
 import MVC.Views.SnakeView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -21,23 +25,32 @@ import java.io.IOException;
 public class GameController {
     @FXML
     public Button backButton;
+    public AnchorPane pauseMenu;
+    public Canvas canvas;
     SnakeModel snakeModel;
     FoodModel foodModel;
     SnakeView snakeView;
     FoodView foodView;
+    GaussianBlur blur;
+    MusicController musicController;
 
 
-    public void init(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView) {
+    public void init(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView, MusicController musicController) {
         this.snakeModel = snakeModel;
         this.foodModel = foodModel;
         this.snakeView = snakeView;
         this.foodView = foodView;
+        this.musicController = musicController;
         this.backButton.setVisible(false);
+        pauseMenu.setVisible(false);
+        blur = new GaussianBlur();
+        blur.setRadius(10.0);
 
     }
 
     public void paint(GraphicsContext g)
     {
+
         g.drawImage(GameModel.currentBackground, 0, 0);
 
 
@@ -61,6 +74,7 @@ public class GameController {
             }
         } else
         {
+            musicController.stopMusic();
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
             this.backButton.setVisible(true);
 
@@ -156,6 +170,17 @@ public class GameController {
                     // SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
                 break;
+            case ESCAPE:
+                if (snakeModel.isPaused()) {
+                    snakeModel.setPaused(false);
+                    canvas.setEffect(null);
+                    pauseMenu.setVisible(false);
+                }
+                else {
+                    canvas.setEffect(blur);
+                    snakeModel.setPaused(true);
+                    pauseMenu.setVisible(true);
+                }
 
             default:
                 break;
@@ -165,6 +190,24 @@ public class GameController {
 
 
     public void backButtonClicked(ActionEvent actionEvent) throws IOException {
+        new MenuView().start(Main.primaryStage);
+    }
+
+    public void resumeButtonClicked(ActionEvent actionEvent) throws Exception {
+        snakeModel.setPaused(false);
+        canvas.setEffect(null);
+        pauseMenu.setVisible(false);
+    }
+
+    public void restartButtonClicked(ActionEvent actionEvent) throws Exception {
+        snakeModel.setActive(false);
+        musicController.stopMusic();
+        new GameView().start(Main.primaryStage);
+    }
+
+    public void menuButtonClicked(ActionEvent actionEvent) throws IOException {
+        snakeModel.setActive(false);
+        musicController.stopMusic();
         new MenuView().start(Main.primaryStage);
     }
 }

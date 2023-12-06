@@ -1,29 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import java.net.*?>
+<?import javafx.scene.canvas.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.canvas.Canvas?>
-<?import java.net.URL?>
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="MVC.Controllers.GameController"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.GameController">
 
     <stylesheets>
         <URL value="@/game.css" />
     </stylesheets>
 
     <ImageView fitHeight="560" fitWidth="870">
-        <Image url="@/UI-background.png"/>
+        <Image url="@/UI-background.png" />
     </ImageView>
 
-    <Canvas fx:id="canvas" width="870" height="560"/>
+    <Canvas fx:id="canvas" height="560" width="870" />
 
-    <Button fx:id="backButton" layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
+    <Button fx:id="backButton" layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back" />
+    <AnchorPane fx:id="pauseMenu" layoutX="251.0" layoutY="101.0" prefHeight="300.0" prefWidth="364.0" style="-fx-background-color: rgba(169, 169, 169, 0.8);">
+        <Button fx:id="resumeButton" layoutX="104.0" layoutY="86.0" onAction="#resumeButtonClicked" mnemonicParsing="false" prefHeight="53.0" prefWidth="156.0" text="Resume" />
+        <Button fx:id="restartButton" layoutX="104.0" layoutY="150.0" onAction="#restartButtonClicked" mnemonicParsing="false" prefHeight="53.0" prefWidth="156.0" text="Restart" />
+        <Button fx:id="menuButton" layoutX="104.0" layoutY="218.0" onAction="#menuButtonClicked" mnemonicParsing="false" prefHeight="53.0" prefWidth="156.0" text="Menu" />
+      <Label layoutX="64.0" layoutY="14.0" prefHeight="53.0" prefWidth="237.0" text="Pause" alignment="CENTER">
+          <font>
+              <Font name="Press Start 2P Regular" size="39.0" />
+          </font>
+      </Label>
+    </AnchorPane>
 </AnchorPane>

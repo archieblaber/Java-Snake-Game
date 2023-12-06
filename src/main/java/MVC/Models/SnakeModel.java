@@ -115,6 +115,16 @@ public class SnakeModel {
     private static Image newImgSnakeHead;
     boolean up, down, left, right = true;
 
+    public boolean isPaused() {
+        return paused;
+    }
+
+    public void setPaused(boolean paused) {
+        this.paused = paused;
+    }
+
+    boolean paused = false;
+
     public boolean isActive() {
         return active;
     }
@@ -187,6 +197,14 @@ public class SnakeModel {
             }
         }
         return true;
+    }
+
+    public  void reset() {
+        this.setActive(true);
+        this.length = 1;
+        this.num = w / speed_XY;  // Set the default value for num
+        bodyPoints.clear();  // Clear the list of body points
+        newImgSnakeHead = IMG_SNAKE_HEAD;
     }
 
 
