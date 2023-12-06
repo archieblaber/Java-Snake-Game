@@ -1,6 +1,8 @@
 package MVC.Views;
 
+import MVC.Controllers.SettingsController;
 import MVC.Models.GameModel;
+import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -10,13 +12,21 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class SettingsView {
+public class SettingsView extends Application {
+
+    GameModel gameModel;
 
     DropShadow borderGlow = new DropShadow(BlurType.THREE_PASS_BOX, Color.WHITE, 30, 0.0, 0, 0);
 
+    public void init(GameModel gameModel) {
+        this.gameModel = gameModel;
+    }
+
     public void start(Stage stage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("switch-background.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("settings-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 870, 560);
+        SettingsController settingsController = fxmlLoader.getController();
+        settingsController.init(gameModel);
 
         stage.setTitle("Snake");
         stage.setScene(scene);
@@ -34,10 +44,5 @@ public class SettingsView {
 
 
     }
-
-    public void draw_glow(Canvas canvasActive, Canvas canvasOther) {
-            canvasActive.setEffect(borderGlow);
-            canvasOther.setEffect(null);
-        }
 
 }

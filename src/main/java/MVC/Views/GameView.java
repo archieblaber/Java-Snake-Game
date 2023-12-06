@@ -41,6 +41,7 @@ public class GameView extends Application {
         GraphicsContext g = canvas.getGraphicsContext2D();
 
         snakeModel = new SnakeModel(100, 100);
+        snakeModel.reset();
         foodModel = new FoodModel();
         
         musicController = new MusicController();
@@ -49,7 +50,7 @@ public class GameView extends Application {
         foodView = new FoodView(foodModel);
 
         gameController = fxmlLoader.getController();
-        gameController.init(snakeModel, foodModel, snakeView, foodView);
+        gameController.init(snakeModel, foodModel, snakeView, foodView, musicController);
 
 
         musicController.play();
@@ -75,7 +76,11 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            gameController.paint(this.g);
+            if (!snakeModel.isPaused()) {
+                gameController.paint(this.g);
+            }
+
+
 
         }
     }
