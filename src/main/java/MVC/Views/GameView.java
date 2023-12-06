@@ -3,7 +3,7 @@ package MVC.Views;
 import MVC.Controllers.MenuController;
 import MVC.Controllers.MusicController;
 import MVC.Controllers.GameController;
-import MVC.Models.MusicModel;
+import MVC.Models.*;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,8 +11,6 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
-import MVC.Models.FoodModel;
-import MVC.Models.SnakeModel;
 
 public class GameView extends Application {
 
@@ -24,6 +22,8 @@ public class GameView extends Application {
     MusicModel musicModel;
     MusicController musicController;
     MenuController menuController;
+    ExplosionModel explosionModel;
+    ExplosionView explosionView;
 
 
 
@@ -47,8 +47,13 @@ public class GameView extends Application {
         musicController.init(snakeModel);
         snakeView = new SnakeView(snakeModel);
 
+        explosionModel = new ExplosionModel();
+        explosionView = new ExplosionView();
+        explosionView.init(explosionModel, g);
+
+
         gameController = fxmlLoader.getController();
-        gameController.init(snakeModel, snakeView, musicController);
+        gameController.init(snakeModel, snakeView, musicController, explosionView);
 
 
         musicController.play();
@@ -66,6 +71,8 @@ public class GameView extends Application {
     public class startGameLoop extends AnimationTimer {
 
         private final GraphicsContext g;
+        double x = 0, y = 0;
+        private long lastFrameTime = 0;
        // SnakeController snakeController = new SnakeController();
 
         public startGameLoop(GraphicsContext g) {
@@ -74,8 +81,30 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
+            if (!gameController.getBombView().getBombModel().isActive()) {
+                explosionModel.setCurrentFrame(0);
+                x = gameController.getBombView().getBombModel().getX();
+                y = gameController.getBombView().getBombModel().getY();
+
+            }
             if (!snakeModel.isPaused()) {
                 gameController.paint(this.g);
+            }
+            if (snakeModel.isExploding()) {
+                boolean next = false;
+
+
+                if (l - lastFrameTime > ExplosionModel.FRAME_DURATION_MILLIS * 1_000_000) {
+                    next = true;
+                    lastFrameTime = l;
+                }
+
+
+                explosionView.renderExplosionFrame(g, x, y, next);
+                if (explosionModel.getCurrentFrame() >= 28) {
+                    snakeModel.setExploding(false);
+
+                }
             }
             if (snakeModel.isEnd()) {
                 stop();

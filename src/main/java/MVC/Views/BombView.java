@@ -5,6 +5,14 @@ import MVC.Models.FoodModel;
 import javafx.scene.canvas.GraphicsContext;
 
 public class BombView {
+    public BombModel getBombModel() {
+        return bombModel;
+    }
+
+    public void setBombModel(BombModel bombModel) {
+        this.bombModel = bombModel;
+    }
+
     BombModel bombModel;
 
     public BombView(BombModel bombModel) { this.bombModel = bombModel; }

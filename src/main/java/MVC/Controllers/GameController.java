@@ -26,23 +26,37 @@ public class GameController {
     public Button backButton;
     public AnchorPane pauseMenu;
     public Canvas canvas;
+    public Canvas canvas2;
     SnakeModel snakeModel;
     FoodModel foodModel;
+
+
     BombModel bombModel;
     SnakeView snakeView;
     FoodView foodView;
+
+    public BombView getBombView() {
+        return bombView;
+    }
+
+    public void setBombView(BombView bombView) {
+        this.bombView = bombView;
+    }
+
     BombView bombView;
     GaussianBlur blur;
     MusicController musicController;
+    ExplosionView explosionView;
 
 
-    public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController) {
+    public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController, ExplosionView explosionView) {
         this.snakeModel = snakeModel;
         this.snakeView = snakeView;
         this.bombModel = new BombModel();
         this.bombView = new BombView(this.bombModel);
         this.foodModel = new FoodModel();
         this.foodView = new FoodView(this.foodModel);
+        this.explosionView = explosionView;
         this.musicController = musicController;
         this.backButton.setVisible(false);
 
@@ -79,6 +93,7 @@ public class GameController {
                 hasHitBomb();
             } else
             {
+                snakeModel.setExploding(true);
                 bombModel = new BombModel();
                 bombView.changeModel(bombModel);
             }
@@ -144,10 +159,16 @@ public class GameController {
 
         if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active)		{
             bombModel.active = false;
-            snakeModel.setLength(snakeModel.getLength() - 1 );
-            snakeModel.setScore(snakeModel.getScore() - 10);
+            if (snakeModel.getLength() > 1) {
+                snakeModel.setLength(snakeModel.getLength() - 1);
+                snakeModel.setScore(snakeModel.getScore() - 10);
+            }
+            else {
+                snakeModel.setActive(false);
+            }
         }
     }
+
 
     public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
