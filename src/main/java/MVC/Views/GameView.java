@@ -42,15 +42,13 @@ public class GameView extends Application {
 
         snakeModel = new SnakeModel(100, 100);
         snakeModel.reset();
-        foodModel = new FoodModel();
         
         musicController = new MusicController();
         musicController.init(snakeModel);
         snakeView = new SnakeView(snakeModel);
-        foodView = new FoodView(foodModel);
 
         gameController = fxmlLoader.getController();
-        gameController.init(snakeModel, foodModel, snakeView, foodView, musicController);
+        gameController.init(snakeModel, snakeView, musicController);
 
 
         musicController.play();

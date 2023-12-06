@@ -42,6 +42,10 @@ public class SnakeView extends Canvas {
         {
             SnakeModel.bodyPoints.remove(0);
         }
+        else if (SnakeModel.bodyPoints.size() > (snakeModel.getLength() + 1) * snakeModel.getNum()) {
+            SnakeModel.bodyPoints.remove(0);
+            SnakeModel.bodyPoints.remove(1);
+        }
         g.drawImage(SnakeModel.getNewImgSnakeHead(), snakeModel.getX(), snakeModel.getY());
         drawBody(g);
 
