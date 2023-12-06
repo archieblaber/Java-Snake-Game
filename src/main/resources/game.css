@@ -27,11 +27,13 @@
 
 .table-view {
     -fx-background-color: transparent;
+    -fx-font-family: "Press Start 2P Regular";
 }
 
-.table-view .column-header,
+
+
+
 .table-view .column {
-    -fx-font-family: "Press Start 2P Regular";
     -fx-font-size: 14.0;
     -fx-text-fill: black;
     -fx-background-color: transparent;
@@ -39,8 +41,11 @@
     -fx-border-width: 2px;
 }
 
-.table-view .column-header-background {
-    -fx-background-color: white;
+
+.table-view .column-header,
+.table-view .column-header .label {
+    -fx-font-size: 14.0;
+    -fx-text-fill: black;
 }
 
 .table-view .column-header-background .filler {
