@@ -65,7 +65,7 @@ public class GameView extends Application {
 
     }
 
-    private class startGameLoop extends AnimationTimer {
+    public class startGameLoop extends AnimationTimer {
 
         private final GraphicsContext g;
        // SnakeController snakeController = new SnakeController();
@@ -79,9 +79,15 @@ public class GameView extends Application {
             if (!snakeModel.isPaused()) {
                 gameController.paint(this.g);
             }
+            if (snakeModel.isEnd()) {
+                stop();
+            }
 
 
 
+        }
+        public void stop() {
+            super.stop();
         }
     }
 }

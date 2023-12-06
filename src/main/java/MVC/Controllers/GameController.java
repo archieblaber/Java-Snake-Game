@@ -1,6 +1,7 @@
 package MVC.Controllers;
 
 
+import MVC.GameUtil;
 import MVC.Main;
 import MVC.Models.FoodModel;
 import MVC.Models.GameModel;
@@ -75,8 +76,10 @@ public class GameController {
         } else
         {
             musicController.stopMusic();
+            snakeModel.setEnd(true);
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
             this.backButton.setVisible(true);
+
 
 
         }
@@ -137,7 +140,7 @@ public class GameController {
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-                    // SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
+                    SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -90));
                 }
                 break;
 
@@ -147,7 +150,7 @@ public class GameController {
                     snakeModel.setDown(true);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(false);
-                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
+                    SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, 90));
                 }
                 break;
 
@@ -157,7 +160,7 @@ public class GameController {
                     snakeModel.setDown(false);
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
-                    // SnakeModel.setNewImgSnakeHead((BufferedImage) GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
+                    SnakeModel.setNewImgSnakeHead( GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
                 }
                 break;
 
@@ -167,7 +170,7 @@ public class GameController {
                     snakeModel.setDown(false);
                     snakeModel.setLeft(false);
                     snakeModel.setRight(true);
-                    // SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
+                    SnakeModel.setNewImgSnakeHead(SnakeModel.IMG_SNAKE_HEAD);
                 }
                 break;
             case ESCAPE:
@@ -201,12 +204,15 @@ public class GameController {
 
     public void restartButtonClicked(ActionEvent actionEvent) throws Exception {
         snakeModel.setActive(false);
+        snakeModel.setEnd(true);
         musicController.stopMusic();
+
         new GameView().start(Main.primaryStage);
     }
 
     public void menuButtonClicked(ActionEvent actionEvent) throws IOException {
         snakeModel.setActive(false);
+        snakeModel.setEnd(true);
         musicController.stopMusic();
         new MenuView().start(Main.primaryStage);
     }

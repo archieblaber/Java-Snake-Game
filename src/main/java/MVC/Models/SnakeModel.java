@@ -92,6 +92,16 @@ public class SnakeModel {
     }
 
     Image i;
+
+    public boolean isEnd() {
+        return end;
+    }
+
+    public void setEnd(boolean end) {
+        this.end = end;
+    }
+
+    boolean end;
     int w;
     int h;
 
@@ -151,6 +161,7 @@ public class SnakeModel {
         this.i = ImageUtil.images.get("snake-body");
         this.w = (int) i.getWidth();
         this.h = (int) i.getHeight();
+        this.end = false;
 
         this.speed_XY = 5;
         this.length = 1;
