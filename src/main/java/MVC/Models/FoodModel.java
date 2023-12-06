@@ -70,7 +70,7 @@ public class FoodModel extends SnakeObject {
 
         this.active = true;
 
-        this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
+        this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(17)));
 
         this.w = (int) i.getWidth();
         this.h = (int) i.getHeight();

@@ -3,13 +3,11 @@ package MVC.Controllers;
 
 import MVC.GameUtil;
 import MVC.Main;
+import MVC.Models.BombModel;
 import MVC.Models.FoodModel;
 import MVC.Models.GameModel;
 import MVC.Models.SnakeModel;
-import MVC.Views.FoodView;
-import MVC.Views.GameView;
-import MVC.Views.MenuView;
-import MVC.Views.SnakeView;
+import MVC.Views.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
@@ -28,21 +26,40 @@ public class GameController {
     public Button backButton;
     public AnchorPane pauseMenu;
     public Canvas canvas;
+    public Canvas canvas2;
     SnakeModel snakeModel;
     FoodModel foodModel;
+
+
+    BombModel bombModel;
     SnakeView snakeView;
     FoodView foodView;
+
+    public BombView getBombView() {
+        return bombView;
+    }
+
+    public void setBombView(BombView bombView) {
+        this.bombView = bombView;
+    }
+
+    BombView bombView;
     GaussianBlur blur;
     MusicController musicController;
+    ExplosionView explosionView;
 
 
-    public void init(SnakeModel snakeModel, FoodModel foodModel, SnakeView snakeView, FoodView foodView, MusicController musicController) {
+    public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController, ExplosionView explosionView) {
         this.snakeModel = snakeModel;
-        this.foodModel = foodModel;
         this.snakeView = snakeView;
-        this.foodView = foodView;
+        this.bombModel = new BombModel();
+        this.bombView = new BombView(this.bombModel);
+        this.foodModel = new FoodModel();
+        this.foodView = new FoodView(this.foodModel);
+        this.explosionView = explosionView;
         this.musicController = musicController;
         this.backButton.setVisible(false);
+
         pauseMenu.setVisible(false);
         blur = new GaussianBlur();
         blur.setRadius(10.0);
@@ -69,6 +86,16 @@ public class GameController {
             {
                 foodModel = new FoodModel();
                 foodView.changeModel(foodModel);
+            }
+            if (bombModel.isActive())
+            {
+                bombView.draw(g);
+                hasHitBomb();
+            } else
+            {
+                snakeModel.setExploding(true);
+                bombModel = new BombModel();
+                bombView.changeModel(bombModel);
             }
             if (!snakeModel.isActive()) {
                 writeToCSV();
@@ -127,6 +154,21 @@ public class GameController {
             snakeModel.setScore(snakeModel.getScore() + 10);
         }
     }
+
+    public void hasHitBomb()	{
+
+        if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active)		{
+            bombModel.active = false;
+            if (snakeModel.getLength() > 1) {
+                snakeModel.setLength(snakeModel.getLength() - 1);
+                snakeModel.setScore(snakeModel.getScore() - 10);
+            }
+            else {
+                snakeModel.setActive(false);
+            }
+        }
+    }
+
 
     public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn

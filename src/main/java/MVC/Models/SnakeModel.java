@@ -83,6 +83,7 @@ public class SnakeModel {
     int x;
     int y;
 
+
     public Image getI() {
         return i;
     }
@@ -129,6 +130,8 @@ public class SnakeModel {
         return paused;
     }
 
+    public boolean exploding;
+
     public void setPaused(boolean paused) {
         this.paused = paused;
     }
@@ -153,6 +156,14 @@ public class SnakeModel {
         this.num = num;
     }
 
+    public boolean isExploding() {
+        return exploding;
+    }
+
+    public void setExploding(boolean exploding) {
+        this.exploding = exploding;
+    }
+
     public SnakeModel(int x, int y)
     {
         this.active = true;
@@ -162,6 +173,7 @@ public class SnakeModel {
         this.w = (int) i.getWidth();
         this.h = (int) i.getHeight();
         this.end = false;
+        this.exploding = false;
 
         this.speed_XY = 5;
         this.length = 1;
