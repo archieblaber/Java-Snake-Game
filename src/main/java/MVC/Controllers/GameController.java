@@ -206,6 +206,8 @@ public class GameController {
     }
 
     public void menuButtonClicked(ActionEvent actionEvent) throws IOException {
+        snakeModel.setActive(false);
+        musicController.stopMusic();
         new MenuView().start(Main.primaryStage);
     }
 }
