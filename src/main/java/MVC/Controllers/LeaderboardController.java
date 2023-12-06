@@ -1,10 +1,13 @@
 package MVC.Controllers;
 
+import MVC.Main;
 import MVC.Models.GameModel;
 import MVC.Models.LeaderboardModel;
+import MVC.Views.MenuView;
 import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -36,6 +39,8 @@ public class LeaderboardController {
         // for each cell in usernameCol, get the value from leaderboardModel that is associated with that call using usernameColValue()
         usernameCol.setCellValueFactory(cellData -> cellData.getValue().usernameColValue());
         scoreCol.setCellValueFactory(cellData -> cellData.getValue().scoreColValue());
+        usernameCol.setStyle("-fx-font-family: 'Press Start 2P Regular'; -fx-font-size: 14.0;");
+
 
         // Load data into the table
         tableView.setItems(data);
@@ -52,5 +57,9 @@ public class LeaderboardController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void backButtonClicked(ActionEvent actionEvent) throws IOException {
+        new MenuView().start(Main.primaryStage);
     }
 }
