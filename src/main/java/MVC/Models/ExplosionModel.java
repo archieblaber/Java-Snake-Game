@@ -8,8 +8,7 @@ public class ExplosionModel {
     public static final int SPRITE_HEIGHT = 256; // Adjust as needed
     public static final int SPRITESHEET_COLUMNS = 8; // Adjust as needed
     public static final int SPRITESHEET_ROWS = 3; // Adjust as needed
-    public static final int FRAME_DURATION_MILLIS = 100; // Adjust as needed
-
+    public static final int FRAME_DURATION_MILLIS = 50; // Adjust as needed
     public int getCurrentFrame() {
         return currentFrame;
     }

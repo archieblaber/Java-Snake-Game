@@ -25,6 +25,6 @@ public class BombView {
 
     public void draw(GraphicsContext g)
     {
-        g.drawImage(bombModel.getI(), bombModel.getX(), bombModel.getY(), bombModel.getW(), bombModel.getH());
+        g.drawImage(bombModel.getI(), bombModel.getX(), bombModel.getY(), bombModel.getW() -10, bombModel.getH() -10);
     }
 }

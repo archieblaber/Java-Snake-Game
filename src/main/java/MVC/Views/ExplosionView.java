@@ -57,7 +57,6 @@ public class ExplosionView {
 
         // Move to the next frame
         if (next) {
-            System.out.println("meow");
             explosionModel.setCurrentFrame(explosionModel.getCurrentFrame() + 1);
         }
     }

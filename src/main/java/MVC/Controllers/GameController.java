@@ -90,10 +90,11 @@ public class GameController {
             if (bombModel.isActive())
             {
                 bombView.draw(g);
-                hasHitBomb();
-            } else
-            {
-                snakeModel.setExploding(true);
+                if (hasHitBomb()) {
+                    snakeModel.setExploding(true);
+                }
+            }
+            else {
                 bombModel = new BombModel();
                 bombView.changeModel(bombModel);
             }
@@ -146,16 +147,9 @@ public class GameController {
         }
     }
 
-    public void hasEatenFood()	{
 
-        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active)		{
-            foodModel.active = false;
-            snakeModel.setLength(snakeModel.getLength() + 1);
-            snakeModel.setScore(snakeModel.getScore() + 10);
-        }
-    }
 
-    public void hasHitBomb()	{
+    public boolean hasHitBomb()	{
 
         if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active)		{
             bombModel.active = false;
@@ -166,14 +160,24 @@ public class GameController {
             else {
                 snakeModel.setActive(false);
             }
+            return true;
+        }
+        else {
+            return false;
         }
     }
+    public void hasEatenFood()	{
 
+        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active)		{
+            foodModel.active = false;
+            snakeModel.setLength(snakeModel.getLength() + 1);
+            snakeModel.setScore(snakeModel.getScore() + 10);
+        }
+    }
 
     public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
         KeyCode keyCode = e.getCode();
-        System.out.println("hi");
 
         switch (keyCode) {
             case UP:

@@ -81,15 +81,18 @@ public class GameView extends Application {
 
         @Override
         public void handle(long l) {
-            if (!gameController.getBombView().getBombModel().isActive()) {
-                explosionModel.setCurrentFrame(0);
-                x = gameController.getBombView().getBombModel().getX();
-                y = gameController.getBombView().getBombModel().getY();
-
-            }
             if (!snakeModel.isPaused()) {
                 gameController.paint(this.g);
             }
+
+            if (!gameController.getBombView().getBombModel().isActive() && !snakeModel.isEnd()) {
+                x = gameController.getBombView().getBombModel().getX();
+                y = gameController.getBombView().getBombModel().getY();
+                explosionModel.setCurrentFrame(0);
+
+
+            }
+            System.out.println(snakeModel.isExploding());
             if (snakeModel.isExploding()) {
                 boolean next = false;
 
@@ -101,12 +104,13 @@ public class GameView extends Application {
 
 
                 explosionView.renderExplosionFrame(g, x, y, next);
-                if (explosionModel.getCurrentFrame() >= 28) {
+                if (explosionModel.getCurrentFrame() >= 29) {
                     snakeModel.setExploding(false);
 
                 }
             }
-            if (snakeModel.isEnd()) {
+            if (snakeModel.isEnd() && !snakeModel.isExploding()) {
+                gameController.paint(this.g);
                 stop();
             }
 
