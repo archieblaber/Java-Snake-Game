@@ -26,6 +26,20 @@ public class GameView extends Application {
     ExplosionView explosionView;
 
 
+    public void init(Integer difficulty){
+        if (difficulty == 1) {
+            snakeModel = new SnakeModel(100, 100);
+            snakeModel.setSpeed_XY(3);
+        }
+        else if (difficulty == 2) {
+            snakeModel = new SnakeModel(100, 100);
+            snakeModel.setSpeed_XY(6);
+        }
+        else if (difficulty == 3) {
+            snakeModel = new SnakeModel(100, 100);
+            snakeModel.setSpeed_XY(10);
+        }
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -40,7 +54,6 @@ public class GameView extends Application {
         Canvas canvas = (Canvas) scene.lookup("#canvas");
         GraphicsContext g = canvas.getGraphicsContext2D();
 
-        snakeModel = new SnakeModel(100, 100);
         snakeModel.reset();
         
         musicController = new MusicController();
