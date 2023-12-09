@@ -92,7 +92,6 @@ public class GameView extends Application {
 
 
             }
-            System.out.println(snakeModel.isExploding());
             if (snakeModel.isExploding()) {
                 boolean next = false;
 

@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.canvas.Canvas?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import java.net.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<?import java.net.URL?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.image.Image?>
-<AnchorPane prefHeight="560.0" prefWidth="870.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.SettingsController">
+<AnchorPane prefHeight="560.0" prefWidth="870.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.SettingsController">
 
     <stylesheets>
         <URL value="@/game.css" />
@@ -21,18 +16,25 @@
         <Image url="@/background-plain.png" />
     </ImageView>
 
+    <ImageView fx:id="mutedImage" fitHeight="67.0" fitWidth="78.0" layoutX="28.0" layoutY="465.0" onMouseClicked="#handleUnmute">
+        <Image url="@/mute-button.png" />
+    </ImageView>
+    <ImageView fx:id="unmutedImage" fitHeight="67.0" fitWidth="72.0" layoutX="28.0" layoutY="465.0" onMouseClicked="#handleMute">
+        <Image url="@/unmute-button.png" />
+    </ImageView>
+
     <AnchorPane layoutX="20.0" layoutY="80.0" prefHeight="300.0" prefWidth="395.0" style="-fx-background-color: grey;">
-        <Canvas fx:id="canvas" height="260" layoutX="20.0" layoutY="20.0" width="355.0" onMouseClicked="#canvas1Clicked"/>
+        <Canvas fx:id="canvas" height="260" layoutX="20.0" layoutY="20.0" onMouseClicked="#canvas1Clicked" width="355.0" />
 
     </AnchorPane>
 
     <AnchorPane layoutX="455.0" layoutY="80.0" prefHeight="300.0" prefWidth="395.0" style="-fx-background-color: grey;">
-        <Canvas fx:id="canvas2" height="260" layoutX="20.0" layoutY="20.0" width="355.0" onMouseClicked="#canvas2Clicked"/>
+        <Canvas fx:id="canvas2" height="260" layoutX="20.0" layoutY="20.0" onMouseClicked="#canvas2Clicked" width="355.0" />
 
     </AnchorPane>
 
     <!-- Button to Toggle Background Images -->
-    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
+    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back" />
 
 
 

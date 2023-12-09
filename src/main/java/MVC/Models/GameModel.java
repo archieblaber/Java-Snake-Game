@@ -23,6 +23,16 @@ public class GameModel {
 
     private static String currentPlayer = "Guest";
 
+    public static boolean isMusicPlaying() {
+        return musicPlaying;
+    }
+
+    public static void setMusicPlaying(boolean musicPlaying) {
+        GameModel.musicPlaying = musicPlaying;
+    }
+
+    private static volatile boolean musicPlaying = true;
+
     public static Image getBackground1() {
         return background1;
     }
