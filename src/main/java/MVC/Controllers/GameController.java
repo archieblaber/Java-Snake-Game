@@ -14,8 +14,10 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.effect.GaussianBlur;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 
 import java.io.FileWriter;
@@ -27,6 +29,8 @@ public class GameController {
     public AnchorPane pauseMenu;
     public Canvas canvas;
     public Canvas canvas2;
+    public ImageView mutedImage;
+    public ImageView unmutedImage;
     SnakeModel snakeModel;
     FoodModel foodModel;
 
@@ -61,6 +65,14 @@ public class GameController {
         this.backButton.setVisible(false);
 
         pauseMenu.setVisible(false);
+        if (GameModel.isMusicPlaying()) {
+            unmutedImage.setVisible(true);
+            mutedImage.setVisible(false);
+        }
+        else {
+            unmutedImage.setVisible(false);
+            mutedImage.setVisible(true);
+        }
         blur = new GaussianBlur();
         blur.setRadius(10.0);
 
@@ -261,5 +273,18 @@ public class GameController {
         snakeModel.setEnd(true);
         musicController.stopMusic();
         new MenuView().start(Main.primaryStage);
+    }
+
+    public void handleUnmute(MouseEvent mouseEvent) {
+        GameModel.setMusicPlaying(true);
+        mutedImage.setVisible(false);
+        unmutedImage.setVisible(true);
+    }
+
+    public void handleMute(MouseEvent mouseEvent) {
+        GameModel.setMusicPlaying(false);
+        mutedImage.setVisible(true);
+        unmutedImage.setVisible(false);
+        musicController.stopMusic();
     }
 }

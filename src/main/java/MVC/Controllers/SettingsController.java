@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.effect.BlurType;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -16,6 +17,8 @@ import java.io.IOException;
 
 public class SettingsController {
 
+    public ImageView unmutedImage;
+    public ImageView mutedImage;
     GameModel gameModel;
 
 
@@ -26,6 +29,14 @@ public class SettingsController {
 
 
     public void init(GameModel gameModel) {
+        if (GameModel.isMusicPlaying()) {
+            unmutedImage.setVisible(true);
+            mutedImage.setVisible(false);
+        }
+        else {
+            unmutedImage.setVisible(false);
+            mutedImage.setVisible(true);
+        }
         this.gameModel = gameModel;
     }
 
@@ -48,4 +59,15 @@ public class SettingsController {
 
     }
 
+    public void handleUnmute(MouseEvent mouseEvent) {
+        GameModel.setMusicPlaying(true);
+        mutedImage.setVisible(false);
+        unmutedImage.setVisible(true);
+    }
+
+    public void handleMute(MouseEvent mouseEvent) {
+        GameModel.setMusicPlaying(false);
+        mutedImage.setVisible(true);
+        unmutedImage.setVisible(false);
+    }
 }
