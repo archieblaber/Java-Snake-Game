@@ -2,9 +2,11 @@ package MVC.Models;
 
 import MVC.ImageUtil;
 import MVC.Models.FoodModel;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
+import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
+
 import java.util.Random;
 
 public class BombModel {
@@ -78,8 +80,8 @@ public class BombModel {
         this.x = (int) (Math.random() * (870 - w + 10));
         this.y = (int) (Math.random() * (560 - h - 40));
     }
-    public Rectangle getRectangle()
+    public Rectangle2D getRectangle()
     {
-        return new Rectangle(x, y, w, h);
+        return new Rectangle2D(x, y, w, h);
     }
 }
