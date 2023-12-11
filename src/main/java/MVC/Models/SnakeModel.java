@@ -4,6 +4,7 @@ import MVC.ImageUtil;
 
 import java.awt.*;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 
 import java.util.LinkedList;
@@ -231,8 +232,8 @@ public class SnakeModel {
     }
 
 
-    public Rectangle getRectangle()
+    public Rectangle2D getRectangle()
     {
-        return new Rectangle(x, y, w, h);
+        return new Rectangle2D(x, y, w, h);
     }
 }

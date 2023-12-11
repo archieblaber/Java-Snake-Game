@@ -3,7 +3,7 @@ module Coursework {
     opens MVC.Controllers;
     opens MVC.Views to javafx.fxml;
 
-    requires  java.desktop;
+    requires java.desktop;
     requires jlayer;
     requires javafx.graphics;
     requires javafx.controls;
