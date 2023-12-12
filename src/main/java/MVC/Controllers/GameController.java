@@ -23,6 +23,9 @@ import javafx.scene.layout.AnchorPane;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import static java.lang.Math.abs;
+import static java.lang.Math.absExact;
+
 public class GameController {
     @FXML
     public Button backButton;
@@ -56,7 +59,7 @@ public class GameController {
     public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController, ExplosionView explosionView) {
         this.snakeModel = snakeModel;
         this.snakeView = snakeView;
-        this.bombModel = new BombModel();
+        addBomb();
         this.bombView = new BombView(this.bombModel);
         this.foodModel = new FoodModel();
         this.foodView = new FoodView(this.foodModel);
@@ -82,8 +85,6 @@ public class GameController {
     {
 
         g.drawImage(GameModel.currentBackground, 0, 0);
-
-
         // Ákveða stöðu leiksins.
         if (snakeModel.isActive())
         {
@@ -98,6 +99,8 @@ public class GameController {
             {
                 foodModel = new FoodModel();
                 foodView.changeModel(foodModel);
+                addBomb();
+                bombView.changeModel(bombModel);
             }
             if (bombModel.isActive())
             {
@@ -107,7 +110,7 @@ public class GameController {
                 }
             }
             else {
-                bombModel = new BombModel();
+                addBomb();
                 bombView.changeModel(bombModel);
             }
             if (!snakeModel.isActive()) {
@@ -125,6 +128,23 @@ public class GameController {
         }
         snakeView.drawScore(g);
     }
+
+    public void addBomb() {
+        boolean added = false;
+        while (!added) {
+            BombModel bomb = new BombModel();
+            if (abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100 && abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30) {
+                System.out.println("skipped");
+                continue;
+            }
+            else {
+                bombModel = bomb;
+                added = true;
+            }
+        }
+    }
+
+    
 
     public void writeToCSV() {
         try (FileWriter writer = new FileWriter(GameModel.getCsvFilePath(), true)) {

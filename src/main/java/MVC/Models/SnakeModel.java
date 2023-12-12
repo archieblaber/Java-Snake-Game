@@ -2,8 +2,7 @@ package MVC.Models;
 
 import MVC.ImageUtil;
 
-import java.awt.*;
-
+import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 
@@ -109,7 +108,7 @@ public class SnakeModel {
 
     public static final Image IMG_SNAKE_HEAD = ImageUtil.images.get("snake-head-right");
 
-    public static List<Point> bodyPoints = new LinkedList<>();
+    public static List<Point2D> bodyPoints = new LinkedList<>();
 
     public static final Image background = ImageUtil.images.get("UI-background2");
 
@@ -210,9 +209,9 @@ public class SnakeModel {
 
     public boolean checkNotEatenBody()
     {
-        for (Point point : bodyPoints)
+        for (Point2D point : bodyPoints)
         {
-            for (Point point2 : bodyPoints)
+            for (Point2D point2 : bodyPoints)
             {
                 if (point.equals(point2) && point != point2){
                     return false;
