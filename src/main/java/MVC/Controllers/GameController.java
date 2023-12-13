@@ -34,6 +34,7 @@ public class GameController {
     public Canvas canvas2;
     public ImageView mutedImage;
     public ImageView unmutedImage;
+    public ImageView pauseButton;
     SnakeModel snakeModel;
     FoodModel foodModel;
 
@@ -59,10 +60,10 @@ public class GameController {
     public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController, ExplosionView explosionView) {
         this.snakeModel = snakeModel;
         this.snakeView = snakeView;
-        addBomb();
-        this.bombView = new BombView(this.bombModel);
         this.foodModel = new FoodModel();
         this.foodView = new FoodView(this.foodModel);
+        addBomb();
+        this.bombView = new BombView(this.bombModel);
         this.explosionView = explosionView;
         this.musicController = musicController;
         this.backButton.setVisible(false);
@@ -71,8 +72,7 @@ public class GameController {
         if (GameModel.isMusicPlaying()) {
             unmutedImage.setVisible(true);
             mutedImage.setVisible(false);
-        }
-        else {
+        } else {
             unmutedImage.setVisible(false);
             mutedImage.setVisible(true);
         }
@@ -81,48 +81,40 @@ public class GameController {
 
     }
 
-    public void paint(GraphicsContext g)
-    {
+    public void paint(GraphicsContext g) {
 
         g.drawImage(GameModel.currentBackground, 0, 0);
         // Ákveða stöðu leiksins.
-        if (snakeModel.isActive())
-        {
+        if (snakeModel.isActive()) {
             checkSnakeStatus();
             snakeView.draw(g);
             moveSnake();
-            if (foodModel.isActive())
-            {
+            if (foodModel.isActive()) {
                 foodView.draw(g);
                 hasEatenFood();
-            } else
-            {
+            } else {
                 foodModel = new FoodModel();
                 foodView.changeModel(foodModel);
                 addBomb();
                 bombView.changeModel(bombModel);
             }
-            if (bombModel.isActive())
-            {
+            if (bombModel.isActive()) {
                 bombView.draw(g);
                 if (hasHitBomb()) {
                     snakeModel.setExploding(true);
                 }
-            }
-            else {
+            } else {
                 addBomb();
                 bombView.changeModel(bombModel);
             }
             if (!snakeModel.isActive()) {
                 writeToCSV();
             }
-        } else
-        {
+        } else {
             musicController.stopMusic();
             snakeModel.setEnd(true);
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
             this.backButton.setVisible(true);
-
 
 
         }
@@ -136,15 +128,13 @@ public class GameController {
             if (abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100 && abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30) {
                 System.out.println("skipped");
                 continue;
-            }
-            else {
+            } else {
                 bombModel = bomb;
                 added = true;
             }
         }
     }
 
-    
 
     public void writeToCSV() {
         try (FileWriter writer = new FileWriter(GameModel.getCsvFilePath(), true)) {
@@ -154,20 +144,15 @@ public class GameController {
         }
     }
 
-    public void moveSnake()
-    {
+    public void moveSnake() {
         // láta kvikindið hreyfa sig
-        if (snakeModel.isUp())
-        {
+        if (snakeModel.isUp()) {
             snakeModel.setY(snakeModel.getY() - snakeModel.getSpeed_XY());
-        } else if (snakeModel.isDown())
-        {
+        } else if (snakeModel.isDown()) {
             snakeModel.setY(snakeModel.getY() + snakeModel.getSpeed_XY());
-        } else if (snakeModel.isLeft())
-        {
+        } else if (snakeModel.isLeft()) {
             snakeModel.setX(snakeModel.getX() - snakeModel.getSpeed_XY());
-        } else if (snakeModel.isRight())
-        {
+        } else if (snakeModel.isRight()) {
             snakeModel.setX(snakeModel.getX() + snakeModel.getSpeed_XY());
         }
 
@@ -180,27 +165,25 @@ public class GameController {
     }
 
 
+    public boolean hasHitBomb() {
 
-    public boolean hasHitBomb()	{
-
-        if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active)		{
+        if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active) {
             bombModel.active = false;
             if (snakeModel.getLength() > 1) {
                 snakeModel.setLength(snakeModel.getLength() - 1);
                 snakeModel.setScore(snakeModel.getScore() - 10);
-            }
-            else {
+            } else {
                 snakeModel.setActive(false);
             }
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }
-    public void hasEatenFood()	{
 
-        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active)		{
+    public void hasEatenFood() {
+
+        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active) {
             foodModel.active = false;
             snakeModel.setLength(snakeModel.getLength() + 1);
             snakeModel.setScore(snakeModel.getScore() + 10);
@@ -238,7 +221,7 @@ public class GameController {
                     snakeModel.setDown(false);
                     snakeModel.setLeft(true);
                     snakeModel.setRight(false);
-                    SnakeModel.setNewImgSnakeHead( GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
+                    SnakeModel.setNewImgSnakeHead(GameUtil.rotateImage(SnakeModel.IMG_SNAKE_HEAD, -180));
                 }
                 break;
 
@@ -256,11 +239,12 @@ public class GameController {
                     snakeModel.setPaused(false);
                     canvas.setEffect(null);
                     pauseMenu.setVisible(false);
-                }
-                else {
+                    pauseButton.setVisible(true);
+                } else {
                     canvas.setEffect(blur);
                     snakeModel.setPaused(true);
                     pauseMenu.setVisible(true);
+                    pauseButton.setVisible(false);
                 }
 
             default:
@@ -278,6 +262,7 @@ public class GameController {
         snakeModel.setPaused(false);
         canvas.setEffect(null);
         pauseMenu.setVisible(false);
+        pauseButton.setVisible(true);
     }
 
     public void restartButtonClicked(ActionEvent actionEvent) throws Exception {
@@ -307,4 +292,12 @@ public class GameController {
         unmutedImage.setVisible(false);
         musicController.stopMusic();
     }
+
+    public void handlePause(MouseEvent mouseEvent) {
+        canvas.setEffect(blur);
+        snakeModel.setPaused(true);
+        pauseMenu.setVisible(true);
+        pauseButton.setVisible(false);
+    }
 }
+
