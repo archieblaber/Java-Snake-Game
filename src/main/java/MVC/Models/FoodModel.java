@@ -4,9 +4,8 @@ import MVC.ImageUtil;
 import MVC.SnakeObject;
 
 
-import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
-
+import java.awt.*;
 import java.util.Random;
 
 public class FoodModel extends SnakeObject {
@@ -71,7 +70,7 @@ public class FoodModel extends SnakeObject {
 
         this.active = true;
 
-        this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(17)));
+        this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
 
         this.w = (int) i.getWidth();
         this.h = (int) i.getHeight();
@@ -79,8 +78,8 @@ public class FoodModel extends SnakeObject {
         this.x = (int) (Math.random() * (870 - w + 10));
         this.y = (int) (Math.random() * (560 - h - 40));
     }
-    public Rectangle2D getRectangle()
+    public Rectangle getRectangle()
     {
-        return new Rectangle2D(x, y, w, h);
+        return new Rectangle(x, y, w, h);
     }
 }

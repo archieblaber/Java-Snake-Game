@@ -34,7 +34,5 @@ public class ImageUtil
 		images.put("UI-background", GameUtil.getImage("/UI-background.png"));
 		images.put("UI-background2", GameUtil.getImage("/UI-background2.png"));
 		images.put("game-scene-01", GameUtil.getImage("/game-scene-01.jpg"));
-		images.put("bomb", GameUtil.getImage("/bomb-snake.png"));
-		images.put("explosion-sprite-sheet", GameUtil.getImage("/explosion-sprite-sheet.png"));
 	}
 }
