@@ -100,32 +100,38 @@ public class GameView extends Application {
             if (!snakeModel.isPaused()) {
                 gameController.paint(this.g);
             }
-
-            if (!gameController.getBombView().getBombModel().isActive() && !snakeModel.isEnd()) {
-                x = gameController.getBombView().getBombModel().getX();
-                y = gameController.getBombView().getBombModel().getY();
-                explosionModel.setCurrentFrame(0);
+            if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
 
 
-            }
-            if (snakeModel.isExploding()) {
-                boolean next = false;
+                if (!gameController.getBombView().getBombModel().isActive() && !snakeModel.isEnd()) {
+                    x = gameController.getBombView().getBombModel().getX();
+                    y = gameController.getBombView().getBombModel().getY();
+                    explosionModel.setCurrentFrame(0);
 
-
-                if (l - lastFrameTime > ExplosionModel.FRAME_DURATION_MILLIS * 1_000_000) {
-                    next = true;
-                    lastFrameTime = l;
-                }
-
-
-                explosionView.renderExplosionFrame(g, x, y, next);
-                if (explosionModel.getCurrentFrame() >= 29) {
-                    snakeModel.setExploding(false);
 
                 }
+                if (snakeModel.isExploding()) {
+                    boolean next = false;
+
+
+                    if (l - lastFrameTime > ExplosionModel.FRAME_DURATION_MILLIS * 1_000_000) {
+                        next = true;
+                        lastFrameTime = l;
+                    }
+
+
+                    explosionView.renderExplosionFrame(g, x, y, next);
+                    if (explosionModel.getCurrentFrame() >= 29) {
+                        snakeModel.setExploding(false);
+
+                    }
+                }
+                if (snakeModel.isEnd() && !snakeModel.isExploding()) {
+                    gameController.paint(this.g);
+                    stop();
+                }
             }
-            if (snakeModel.isEnd() && !snakeModel.isExploding()) {
-                gameController.paint(this.g);
+            else if (snakeModel.isEnd()) {
                 stop();
             }
 

@@ -62,8 +62,10 @@ public class GameController {
         this.snakeView = snakeView;
         this.foodModel = new FoodModel();
         this.foodView = new FoodView(this.foodModel);
-        addBomb();
-        this.bombView = new BombView(this.bombModel);
+        if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
+            addBomb();
+            this.bombView = new BombView(this.bombModel);
+        }
         this.explosionView = explosionView;
         this.musicController = musicController;
         this.backButton.setVisible(false);
@@ -95,20 +97,24 @@ public class GameController {
             } else {
                 foodModel = new FoodModel();
                 foodView.changeModel(foodModel);
-                addBomb();
-                bombView.changeModel(bombModel);
-            }
-            if (bombModel.isActive()) {
-                bombView.draw(g);
-                if (hasHitBomb()) {
-                    snakeModel.setExploding(true);
+                if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
+                    addBomb();
+                    bombView.changeModel(bombModel);
                 }
-            } else {
-                addBomb();
-                bombView.changeModel(bombModel);
             }
             if (!snakeModel.isActive()) {
                 writeToCSV();
+            }
+            if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
+                if (bombModel.isActive()) {
+                    bombView.draw(g);
+                    if (hasHitBomb()) {
+                        snakeModel.setExploding(true);
+                    }
+                } else {
+                    addBomb();
+                    bombView.changeModel(bombModel);
+                }
             }
         } else {
             musicController.stopMusic();
