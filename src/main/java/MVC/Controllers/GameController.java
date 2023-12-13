@@ -102,9 +102,6 @@ public class GameController {
                     bombView.changeModel(bombModel);
                 }
             }
-          //  if (!snakeModel.isActive()) {
-          //      writeToCSV();
-         //   }
             if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
                 if (bombModel.isActive()) {
                     bombView.draw(g);
@@ -119,8 +116,10 @@ public class GameController {
                     bombView.changeModel(bombModel);
                 }
             }
+            if (!snakeModel.isActive()) {
+                writeToCSV();
+            }
         } else {
-            writeToCSV();
             musicController.stopMusic();
             snakeModel.setEnd(true);
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
