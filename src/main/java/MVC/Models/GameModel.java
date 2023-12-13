@@ -7,11 +7,9 @@ public class GameModel {
     private static final Image background1 = ImageUtil.images.get("UI-background");
     private static final Image background2 = ImageUtil.images.get("UI-background2");
 
-    public static String getCsvFilePath() {
-        return csvFilePath;
-    }
-
-    private static String csvFilePath = "src/main/resources/leaderboard-data/data.csv";
+    public static final String csvFilePathEasy = "src/main/resources/leaderboard-data/easy-data.csv";
+    public static final String csvFilePathMedium = "src/main/resources/leaderboard-data/medium-data.csv";
+    public static final String csvFilePathHard = "src/main/resources/leaderboard-data/hard-data.csv";
 
     public static String getCurrentPlayer() {
         return currentPlayer;

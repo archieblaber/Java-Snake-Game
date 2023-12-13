@@ -137,7 +137,17 @@ public class GameController {
 
 
     public void writeToCSV() {
-        try (FileWriter writer = new FileWriter(GameModel.getCsvFilePath(), true)) {
+        String path;
+        if (snakeModel.getDifficulty() == 1) {
+            path = GameModel.csvFilePathEasy;
+        }
+        else if (snakeModel.getDifficulty() == 2) {
+            path = GameModel.csvFilePathMedium;
+        }
+        else {
+            path = GameModel.csvFilePathHard;
+        }
+        try (FileWriter writer = new FileWriter(path, true)) {
             writer.append(GameModel.getCurrentPlayer()).append(", ").append(String.valueOf(snakeModel.getScore())).append("\n");
         } catch (IOException e) {
             e.printStackTrace();

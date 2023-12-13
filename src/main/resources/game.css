@@ -63,6 +63,8 @@
 
 
 
+
+
 .table-view .column {
     -fx-font-size: 14.0;
     -fx-text-fill: black;
@@ -74,8 +76,10 @@
 
 .table-view .column-header,
 .table-view .column-header .label {
+    -fx-font-family: "Press Start 2P Regular"; /* Set the desired font family */
     -fx-font-size: 14.0;
     -fx-text-fill: black;
+    -fx-alignment: center; /* Center align the text */
 }
 
 .table-view .column-header-background .filler {
