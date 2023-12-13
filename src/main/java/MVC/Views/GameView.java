@@ -30,14 +30,17 @@ public class GameView extends Application {
         if (difficulty == 1) {
             snakeModel = new SnakeModel(100, 100);
             snakeModel.setSpeed_XY(3);
+            snakeModel.setDifficulty(1);
         }
         else if (difficulty == 2) {
             snakeModel = new SnakeModel(100, 100);
             snakeModel.setSpeed_XY(6);
+            snakeModel.setDifficulty(2);
         }
         else if (difficulty == 3) {
             snakeModel = new SnakeModel(100, 100);
             snakeModel.setSpeed_XY(10);
+            snakeModel.setDifficulty(3);
         }
     }
 

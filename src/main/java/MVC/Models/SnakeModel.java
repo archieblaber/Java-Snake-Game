@@ -106,6 +106,16 @@ public class SnakeModel {
     int w;
     int h;
 
+    public int getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    int difficulty;
+
     public static final Image IMG_SNAKE_HEAD = ImageUtil.images.get("snake-head-right");
 
     public static List<Point2D> bodyPoints = new LinkedList<>();

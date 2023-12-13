@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.LeaderboardController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MVC.Controllers.LeaderboardController">
     <stylesheets>
         <URL value="@/game.css" />
     </stylesheets>
@@ -14,12 +19,44 @@
         <Image url="@/background-plain.png" />
     </ImageView>
 
-    <TableView fx:id="tableView" layoutX="282.0" layoutY="144.0" prefHeight="273.0" prefWidth="306.0" styleClass="table-view" >
+    <Label layoutX="645.0" layoutY="86.0" prefHeight="50.0" prefWidth="144.0" text="Hard" textAlignment="CENTER" textFill="red">
+        <font>
+            <Font name="Press Start 2P Regular" size="36.0" />
+        </font>
+    </Label>
+
+    <Label layoutX="327.0" layoutY="86.0" prefHeight="50.0" prefWidth="216.0" text="Medium" textAlignment="CENTER" textFill="orange">
+        <font>
+            <Font name="Press Start 2P Regular" size="36.0"/>
+        </font>
+    </Label>
+
+    <Label layoutX="87.0" layoutY="86.0" prefHeight="50.0" prefWidth="144.0" text="Easy" textAlignment="CENTER" textFill="green">
+        <font>
+            <Font name="Press Start 2P Regular" size="36.0" />
+        </font>
+    </Label>
+
+    <TableView fx:id="tableViewEasy" layoutX="36.0" layoutY="134.0" prefHeight="259.0" prefWidth="245.0" styleClass="table-view">
         <columns>
-            <TableColumn fx:id="usernameCol" prefWidth="157.0" styleClass="column" text="Username"/>
-            <TableColumn fx:id="scoreCol" prefWidth="148.0" styleClass="column" text="Score" />
+            <TableColumn fx:id="usernameColEasy" prefWidth="123.0" styleClass="column" text="Username" />
+            <TableColumn fx:id="scoreColEasy" prefWidth="182.0" styleClass="column" text="Score" />
         </columns>
     </TableView>
 
-    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back"/>
+    <TableView fx:id="tableViewMedium" layoutX="313.0" layoutY="134.0" prefHeight="259.0" prefWidth="245.0" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="usernameColMedium" prefWidth="123.0" styleClass="column" text="Username" />
+            <TableColumn fx:id="scoreColMedium" prefWidth="182.0" styleClass="column" text="Score" />
+        </columns>
+    </TableView>
+
+    <TableView fx:id="tableViewHard" layoutX="594.0" layoutY="134.0" prefHeight="259.0" prefWidth="245.0" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="usernameColHard" prefWidth="123.0" styleClass="column" text="Username" />
+            <TableColumn fx:id="scoreColHard" prefWidth="146.0" styleClass="column" text="Score" />
+        </columns>
+    </TableView>
+
+    <Button layoutX="334.0" layoutY="422.0" onAction="#backButtonClicked" prefHeight="67.0" prefWidth="203.0" styleClass="button" text="Back" />
 </AnchorPane>
