@@ -102,13 +102,16 @@ public class GameController {
                     bombView.changeModel(bombModel);
                 }
             }
-            if (!snakeModel.isActive()) {
-                writeToCSV();
-            }
+          //  if (!snakeModel.isActive()) {
+          //      writeToCSV();
+         //   }
             if (snakeModel.getDifficulty() == 2 || snakeModel.getDifficulty() == 3) {
                 if (bombModel.isActive()) {
                     bombView.draw(g);
                     if (hasHitBomb()) {
+                        if (snakeModel.getDifficulty() == 3) {
+                            snakeModel.setActive(false);
+                        }
                         snakeModel.setExploding(true);
                     }
                 } else {
@@ -117,6 +120,7 @@ public class GameController {
                 }
             }
         } else {
+            writeToCSV();
             musicController.stopMusic();
             snakeModel.setEnd(true);
             g.drawImage(snakeModel.fail, 0, 0, 870, 560);
@@ -131,7 +135,7 @@ public class GameController {
         boolean added = false;
         while (!added) {
             BombModel bomb = new BombModel();
-            if (abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100 && abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30) {
+            if ((abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100) || (abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30)) {
                 System.out.println("skipped");
                 continue;
             } else {
@@ -185,9 +189,9 @@ public class GameController {
 
         if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active) {
             bombModel.active = false;
-            if (snakeModel.getLength() > 1) {
-                snakeModel.setLength(snakeModel.getLength() - 1);
-                snakeModel.setScore(snakeModel.getScore() - 10);
+            if (snakeModel.getLength() > 3) {
+                snakeModel.setLength(snakeModel.getLength() - 3);
+                snakeModel.setScore(snakeModel.getScore() - 30);
             } else {
                 snakeModel.setActive(false);
             }
