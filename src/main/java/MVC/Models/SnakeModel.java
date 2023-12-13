@@ -2,8 +2,8 @@ package MVC.Models;
 
 import MVC.ImageUtil;
 
-import java.awt.*;
-
+import javafx.geometry.Point2D;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 
 import java.util.LinkedList;
@@ -83,6 +83,7 @@ public class SnakeModel {
     int x;
     int y;
 
+
     public Image getI() {
         return i;
     }
@@ -92,12 +93,32 @@ public class SnakeModel {
     }
 
     Image i;
+
+    public boolean isEnd() {
+        return end;
+    }
+
+    public void setEnd(boolean end) {
+        this.end = end;
+    }
+
+    boolean end;
     int w;
     int h;
 
+    public int getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    int difficulty;
+
     public static final Image IMG_SNAKE_HEAD = ImageUtil.images.get("snake-head-right");
 
-    public static List<Point> bodyPoints = new LinkedList<>();
+    public static List<Point2D> bodyPoints = new LinkedList<>();
 
     public static final Image background = ImageUtil.images.get("UI-background2");
 
@@ -118,6 +139,8 @@ public class SnakeModel {
     public boolean isPaused() {
         return paused;
     }
+
+    public boolean exploding;
 
     public void setPaused(boolean paused) {
         this.paused = paused;
@@ -143,6 +166,14 @@ public class SnakeModel {
         this.num = num;
     }
 
+    public boolean isExploding() {
+        return exploding;
+    }
+
+    public void setExploding(boolean exploding) {
+        this.exploding = exploding;
+    }
+
     public SnakeModel(int x, int y)
     {
         this.active = true;
@@ -151,6 +182,8 @@ public class SnakeModel {
         this.i = ImageUtil.images.get("snake-body");
         this.w = (int) i.getWidth();
         this.h = (int) i.getHeight();
+        this.end = false;
+        this.exploding = false;
 
         this.speed_XY = 5;
         this.length = 1;
@@ -186,9 +219,9 @@ public class SnakeModel {
 
     public boolean checkNotEatenBody()
     {
-        for (Point point : bodyPoints)
+        for (Point2D point : bodyPoints)
         {
-            for (Point point2 : bodyPoints)
+            for (Point2D point2 : bodyPoints)
             {
                 if (point.equals(point2) && point != point2){
                     return false;
@@ -208,8 +241,8 @@ public class SnakeModel {
     }
 
 
-    public Rectangle getRectangle()
+    public Rectangle2D getRectangle()
     {
-        return new Rectangle(x, y, w, h);
+        return new Rectangle2D(x, y, w, h);
     }
 }

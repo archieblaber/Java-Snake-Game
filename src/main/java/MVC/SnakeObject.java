@@ -1,5 +1,7 @@
 package MVC;
 
+import javafx.geometry.Rectangle2D;
+
 import java.awt.*;
 
 public abstract class SnakeObject
@@ -13,8 +15,8 @@ public abstract class SnakeObject
     public boolean active;
 
 
-    public Rectangle getRectangle()
+    public Rectangle2D getRectangle()
     {
-        return new Rectangle(x, y, w, h);
+        return new Rectangle2D(x, y, w, h);
     }
 }

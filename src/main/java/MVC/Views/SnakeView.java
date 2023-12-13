@@ -2,6 +2,7 @@ package MVC.Views;
 
 import MVC.Models.SnakeModel;
 
+import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.paint.Color;
@@ -28,19 +29,25 @@ public class SnakeView extends Canvas {
 
         for (int i = length; i >= snakeModel.getNum(); i -= snakeModel.getNum())
         {
-            Point point = SnakeModel.bodyPoints.get(i);
-            g.drawImage(snakeModel.getI(), point.x, point.y);
+            Point2D point = SnakeModel.bodyPoints.get(i);
+            g.drawImage(snakeModel.getI(), point.getX(), point.getY());
         }
     }
 
     public void draw(GraphicsContext g)
     {
 
-        SnakeModel.bodyPoints.add(new Point(snakeModel.getX(), snakeModel.getY()));
+        SnakeModel.bodyPoints.add(new Point2D(snakeModel.getX(), snakeModel.getY()));
 
         if (SnakeModel.bodyPoints.size() == (snakeModel.getLength() + 1) * snakeModel.getNum())
         {
             SnakeModel.bodyPoints.remove(0);
+        }
+        else if (SnakeModel.bodyPoints.size() > (snakeModel.getLength() + 1) * snakeModel.getNum()) {
+            SnakeModel.bodyPoints.remove(0);
+            SnakeModel.bodyPoints.remove(1);
+            SnakeModel.bodyPoints.remove(2);
+            SnakeModel.bodyPoints.remove(3);
         }
         g.drawImage(SnakeModel.getNewImgSnakeHead(), snakeModel.getX(), snakeModel.getY());
         drawBody(g);

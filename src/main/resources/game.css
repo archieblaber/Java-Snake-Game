@@ -7,6 +7,36 @@
     -fx-border-width: 2px;
 }
 
+.button.easy-button {
+    -fx-border-width: 4px;
+    -fx-background-color: green;
+    -fx-border-insets: 0 0 -2 0; /* adjusts how far the border extends past the original place */
+}
+
+.button.medium-button {
+    -fx-border-width: 4px;
+    -fx-background-color: darkorange;
+    -fx-border-insets: 0 0 -2 0; /* adjusts how far the border extends past the original place */
+}
+
+.button.hard-button {
+    -fx-border-width: 4px;
+    -fx-background-color: red;
+    -fx-border-insets: 0 0 -2 0; /* adjusts how far the border extends past the original place */
+}
+
+.button.easy-button:hover {
+    -fx-background-color: lightgreen;
+}
+
+.button.medium-button:hover {
+    -fx-background-color: #ffcb6b;
+}
+
+.button.hard-button:hover {
+    -fx-background-color: #ff8282;
+}
+
 .button.saveButton {
     -fx-font-size: 12.0;
 }
@@ -33,6 +63,8 @@
 
 
 
+
+
 .table-view .column {
     -fx-font-size: 14.0;
     -fx-text-fill: black;
@@ -44,8 +76,10 @@
 
 .table-view .column-header,
 .table-view .column-header .label {
+    -fx-font-family: "Press Start 2P Regular"; /* Set the desired font family */
     -fx-font-size: 14.0;
     -fx-text-fill: black;
+    -fx-alignment: center; /* Center align the text */
 }
 
 .table-view .column-header-background .filler {
@@ -63,3 +97,4 @@
     -fx-background-color: black;
     -fx-text-fill: white;
 }
+
