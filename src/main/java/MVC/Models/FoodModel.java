@@ -1,7 +1,6 @@
 package MVC.Models;
 
 import MVC.ImageUtil;
-import MVC.SnakeObject;
 
 
 import javafx.geometry.Rectangle2D;
@@ -9,7 +8,7 @@ import javafx.scene.image.Image;
 
 import java.util.Random;
 
-public class FoodModel extends SnakeObject {
+public class FoodModel {
 
     int x;
     int y;
