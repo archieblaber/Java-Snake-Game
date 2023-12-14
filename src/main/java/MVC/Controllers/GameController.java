@@ -135,7 +135,6 @@ public class GameController {
         while (!added) {
             BombModel bomb = new BombModel();
             if ((abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100) || (abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30)) {
-                System.out.println("skipped");
                 continue;
             } else {
                 bombModel = bomb;
