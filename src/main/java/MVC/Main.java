@@ -40,7 +40,7 @@ public class Main extends Application {
     public void start(Stage stage) throws Exception {
         try {
             primaryStage = stage;
-            Font.loadFont(getClass().getResourceAsStream("@/fonts/PressStart2P-Regular.ttf"), 12);
+            Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 12);
 
 
             MenuView menuView = new MenuView();
