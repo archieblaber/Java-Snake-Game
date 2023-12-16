@@ -13,5 +13,6 @@ module Coursework {
     exports MVC.Models;
     exports MVC.Controllers;
     exports MVC.Views;
+    opens MVC to javafx.fxml;
 
 }
