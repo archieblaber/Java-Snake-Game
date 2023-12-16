@@ -17,7 +17,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 
 /**
- * The GameStart class extends Application and is responsible for initializing and starting the Snake game.
+ * The GameStart class extends Application and is responsible for initialising and starting the Snake game.
  * It sets up the game model, views, and controllers, and starts the game loop.
  */
 public class GameStart extends Application {
@@ -30,7 +30,7 @@ public class GameStart extends Application {
     ExplosionView explosionView;
 
     /**
-     * Initializes the game with the specified difficulty level.
+     * Initialises the game with the specified difficulty level.
      *
      * @param difficulty The difficulty level of the game (1 for easy, 2 for medium, 3 for hard).
      */
@@ -54,7 +54,7 @@ public class GameStart extends Application {
 
     /**
      * Starts the game on the provided stage.
-     * This method sets up the game scene, initializes controllers, and starts the game loop.
+     * This method sets up the game scene, initialises controllers, and starts the game loop.
      *
      * @param stage The primary stage for the game.
      * @throws Exception If an error occurs during loading the FXML file or setting up the game.

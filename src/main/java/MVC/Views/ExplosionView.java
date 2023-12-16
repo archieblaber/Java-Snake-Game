@@ -17,12 +17,12 @@ public class ExplosionView {
     GraphicsContext g;
 
     /**
-     * Initializes the ExplosionView with the given ExplosionModel and GraphicsContext.
+     * Initialises the ExplosionView with the given ExplosionModel and GraphicsContext.
      * Sets up the view to render explosion animations.
      *
      * @param explosionModel The model containing the explosion animation data.
      * @param g The GraphicsContext on which the explosion will be rendered.
-     * @throws Exception If an error occurs during initialization.
+     * @throws Exception If an error occurs during initialisation.
      */
     public void init(ExplosionModel explosionModel, GraphicsContext g) throws Exception {
         this.g = g;

@@ -337,7 +337,7 @@ public class SnakeModel {
 
     /**
      * Constructs a new SnakeModel with specified initial coordinates.
-     * Initializes the snake's state, position, image, and default properties like width, height, speed, and length.
+     * Initialises the snake's state, position, image, and default properties like width, height, speed, and length.
      * The snake is set to be active, not at the end state, and not exploding.
      *
      * @param x The initial X coordinate of the snake.

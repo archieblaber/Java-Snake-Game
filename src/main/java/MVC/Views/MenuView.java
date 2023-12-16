@@ -18,7 +18,7 @@ public class MenuView extends Application {
     private GameModel gameModel;
 
     /**
-     * Initializes the MenuView with the GameModel.
+     * Initialises the MenuView with the GameModel.
      * This method sets up the view with necessary game model data.
      *
      * @param gameModel The game model containing settings and state information for the game.
@@ -29,7 +29,7 @@ public class MenuView extends Application {
 
     /**
      * Starts the menu view on the provided stage.
-     * This method loads the menu screen from FXML, initializes the controller with the GameModel,
+     * This method loads the menu screen from FXML, initialises the controller with the GameModel,
      * sets the scene on the stage, and shows the stage.
      * It also sets up a key event handler for the scene.
      *

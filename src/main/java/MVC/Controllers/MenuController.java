@@ -28,7 +28,7 @@ public class MenuController {
 
 
     /**
-     * Initializes the menu controller with the game model.
+     * Initialises the menu controller with the game model.
      * Sets the username field if a player name is already set.
      *
      * @param gameModel The game model containing the current player and other game-related data.

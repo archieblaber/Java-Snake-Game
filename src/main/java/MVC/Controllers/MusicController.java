@@ -15,7 +15,7 @@ public class MusicController extends Thread{
     private MusicModel musicModel;
 
     /**
-     * Initializes the music controller with the snake model.
+     * Initialises the music controller with the snake model.
      * The snake model is used to determine the state of the game for music playback.
      *
      * @param snakeModel The model representing the snake in the game.

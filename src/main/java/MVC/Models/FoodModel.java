@@ -21,7 +21,7 @@ public class FoodModel {
     private boolean active;
 
     /**
-     * Constructor for FoodModel. Initializes the food with a random position and image, and sets its active state.
+     * Constructor for FoodModel. Initialises the food with a random position and image, and sets its active state.
      */
     public FoodModel() {
         this.active = true;

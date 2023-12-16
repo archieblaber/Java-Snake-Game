@@ -32,7 +32,7 @@ public class SettingsController {
     DropShadow borderGlow = new DropShadow(BlurType.THREE_PASS_BOX, Color.WHITE, 30, 0.0, 0, 0);
 
     /**
-     * Initializes the settings controller with the game model.
+     * Initialises the settings controller with the game model.
      * Sets up the initial view state of the mute/unmute icons based on the current game settings.
      *
      * @param gameModel The game model containing settings and state information.

@@ -60,7 +60,7 @@ public class LeaderboardController {
 
 
     /**
-     * Initializes the leaderboard controller. This method sets up the table views and loads the leaderboard data for each difficulty level.
+     * Initialises the leaderboard controller. This method sets up the table views and loads the leaderboard data for each difficulty level.
      */
     public void initialise() {
         loadDataEasy();

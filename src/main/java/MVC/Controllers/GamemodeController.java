@@ -29,7 +29,7 @@ public class GamemodeController {
      * Initiates the game with an easy difficulty setting when the easy button is clicked.
      *
      * @param actionEvent The event triggered by clicking the easy difficulty button.
-     * @throws Exception If an error occurs during game initialization or start-up.
+     * @throws Exception If an error occurs during game initialisation or start-up.
      */
     public void easyButtonClicked(ActionEvent actionEvent) throws Exception {
         GameStart gameStart = new GameStart();
@@ -41,7 +41,7 @@ public class GamemodeController {
      * Initiates the game with a medium difficulty setting when the medium button is clicked.
      *
      * @param actionEvent The event triggered by clicking the medium difficulty button.
-     * @throws Exception If an error occurs during game initialization or start-up.
+     * @throws Exception If an error occurs during game initialisation or start-up.
      */
     public void mediumButtonClicked(ActionEvent actionEvent) throws Exception {
         GameStart gameStart = new GameStart();
@@ -53,7 +53,7 @@ public class GamemodeController {
      * Initiates the game with a hard difficulty setting when the hard button is clicked.
      *
      * @param actionEvent The event triggered by clicking the hard difficulty button.
-     * @throws Exception If an error occurs during game initialization or start-up.
+     * @throws Exception If an error occurs during game initialisation or start-up.
      */
     public void hardButtonClicked(ActionEvent actionEvent) throws Exception {
         GameStart gameStart = new GameStart();

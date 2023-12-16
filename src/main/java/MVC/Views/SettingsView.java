@@ -22,7 +22,7 @@ public class SettingsView extends Application {
     private DropShadow borderGlow = new DropShadow(BlurType.THREE_PASS_BOX, Color.WHITE, 30, 0.0, 0, 0);
 
     /**
-     * Initializes the SettingsView with the GameModel.
+     * Initialises the SettingsView with the GameModel.
      * This method sets up the view with necessary game model data.
      *
      * @param gameModel The game model containing settings and state information for the game.
@@ -33,7 +33,7 @@ public class SettingsView extends Application {
 
     /**
      * Starts the settings view on the provided stage.
-     * This method loads the settings screen from FXML, initializes the controller with the GameModel,
+     * This method loads the settings screen from FXML, initialises the controller with the GameModel,
      * sets the scene on the stage, and prepares the canvas elements.
      *
      * @param stage The primary stage on which to set the settings scene.

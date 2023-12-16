@@ -14,7 +14,7 @@ public class LeaderboardView extends Application {
 
     /**
      * Starts the leaderboard view on the provided stage.
-     * This method loads the leaderboard screen from an FXML file, initializes the controller, sets the scene on the stage,
+     * This method loads the leaderboard screen from an FXML file, initialises the controller, sets the scene on the stage,
      * and displays the title. It is the entry point for the JavaFX application.
      *
      * @param stage The primary stage on which to set the leaderboard scene.
