@@ -12,6 +12,7 @@ import static javafx.application.Application.launch;
 /**
  * The Main class extends Application and serves as the entry point for the Snake game.
  * It initialises and starts the primary stage of the game, setting up the initial view.
+ * @author Archie Blaber-modified
  */
 public class Main extends Application {
 

@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 /**
  * The ExplosionModel class represents the explosion animation in the game.
  * It handles the properties of the explosion animation, such as the sprite sheet, frame duration, and current frame.
+ * @author Archie Blaber
  */
 public class ExplosionModel {
     public static final int SPRITE_WIDTH = 256;

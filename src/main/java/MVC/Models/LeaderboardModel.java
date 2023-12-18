@@ -6,6 +6,7 @@ import javafx.beans.property.StringProperty;
 /**
  * The LeaderboardModel class represents the data model for leaderboard entries.
  * It contains properties for the username and score, which are observable for any changes.
+ * @author Archie Blaber
  */
 public class LeaderboardModel {
     private final SimpleStringProperty username; // Observable property for username

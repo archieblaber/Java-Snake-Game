@@ -7,6 +7,7 @@ import java.util.Map;
 /**
  * The ImageUtil class is a utility class that preloads and stores commonly used images for the game.
  * It uses a static initialiser to load images into a static map, which can then be accessed throughout the application.
+ * @author Archie Blaber-modified
  */
 public class ImageUtil
 {

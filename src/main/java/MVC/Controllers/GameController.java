@@ -29,6 +29,8 @@ import static java.lang.Math.absExact;
 /**
  * The GameController class is responsible for managing the game logic and interactions in the MVC architecture.
  * It handles user inputs, game state updates, and rendering of the game view.
+ *
+ * @author Archie Blaber
  */
 
 public class GameController {

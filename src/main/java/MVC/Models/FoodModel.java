@@ -9,6 +9,7 @@ import java.util.Random;
 /**
  * The FoodModel class represents the food objects in the game.
  * It includes properties and methods for handling the food's position, size, appearance, and state.
+ * @author Archie Blaber
  */
 public class FoodModel {
 
@@ -22,6 +23,7 @@ public class FoodModel {
 
     /**
      * Constructor for FoodModel. Initialises the food with a random position and image, and sets its active state.
+     * @author Archie Blaber
      */
     public FoodModel() {
         this.active = true;

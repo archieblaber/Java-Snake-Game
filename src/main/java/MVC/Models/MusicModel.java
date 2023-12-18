@@ -10,6 +10,7 @@ import java.io.FileNotFoundException;
 /**
  * The MusicModel class is responsible for handling music playback in the game.
  * It utilises the JLayer library to play MP3 files.
+ * @author Archie Blaber
  */
 public class MusicModel {
     public Player player;

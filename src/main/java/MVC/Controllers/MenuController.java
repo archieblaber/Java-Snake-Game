@@ -20,6 +20,7 @@ import java.util.Objects;
 /**
  * The MenuController class handles the main menu's interactions in the game.
  * It manages user input for the username, navigation between different views like settings and leaderboard, and exiting the game.
+ * @author Archie Blaber
  */
 public class MenuController {
     public TextField username;

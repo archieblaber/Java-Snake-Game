@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 /**
  * The GameModel class serves as the central model in the game, managing game-wide settings and states.
  * It handles background images, player data, music settings, and maintains a singleton instance for global access.
+ * @author Archie Blaber
  */
 
 public class GameModel {

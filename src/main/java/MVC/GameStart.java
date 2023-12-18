@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 /**
  * The GameStart class extends Application and is responsible for initialising and starting the Snake game.
  * It sets up the game model, views, and controllers, and starts the game loop.
+ * @author Archie Blaber
  */
 public class GameStart extends Application {
 

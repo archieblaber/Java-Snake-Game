@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 /**
  * The SettingsView class extends Application and is responsible for displaying the settings screen in the game.
  * It loads and sets up the view from an FXML file and displays it on the given stage.
+ * @author Archie Blaber
  */
 public class SettingsView extends Application {
 

@@ -6,6 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 /**
  * The FoodView class is responsible for rendering the food model on the canvas in the game.
  * It provides the functionality to display food using the graphical context based on the state of the FoodModel.
+ * @author Archie Blaber
  */
 public class FoodView {
     private FoodModel foodModel;

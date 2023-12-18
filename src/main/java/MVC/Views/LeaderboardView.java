@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 /**
  * The LeaderboardView class extends Application and is responsible for displaying the leaderboard screen in the game.
  * It loads the view from an FXML file and sets it up on the provided stage.
+ * @author Archie Blaber
  */
 public class LeaderboardView extends Application {
 

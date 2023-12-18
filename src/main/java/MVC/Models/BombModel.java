@@ -19,6 +19,7 @@ public class BombModel {
 
     /**
      * Constructor for BombModel. Initialises the bomb with a random position and sets its active state and dimensions.
+     * @author Archie Blaber
      */
     public BombModel() {
         this.active = true;

@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 /**
  * The ExplosionView class is responsible for rendering the explosion animation in the game.
  * It uses an ExplosionModel to determine the current frame of the animation and displays it on the canvas.
+ * @author Archie Blaber
  */
 public class ExplosionView {
     ExplosionModel explosionModel;

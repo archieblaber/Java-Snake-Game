@@ -10,6 +10,7 @@ import java.io.IOException;
 /**
  * The GamemodeController class handles the actions related to selecting the game mode in the MVC architecture.
  * It includes methods for handling user interactions on the game mode selection screen, such as choosing difficulty levels or returning to the main menu.
+ * @author Archie Blaber
  */
 
 public class GamemodeController {

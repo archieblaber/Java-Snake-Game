@@ -18,6 +18,7 @@ import java.io.IOException;
 /**
  * The SettingsController class manages interactions within the settings view of the game.
  * It handles the user's choices for settings such as background selection and sound muting.
+ * @author Archie Blaber
  */
 public class SettingsController {
 

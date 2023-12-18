@@ -12,6 +12,7 @@ import java.util.List;
 /**
  * The SnakeModel class represents the snake entity in the game.
  * It includes properties for managing the snake's position, movement, and state, such as direction, length, score, and collision status.
+ * @author Archie Blaber
  */
 public class SnakeModel {
 

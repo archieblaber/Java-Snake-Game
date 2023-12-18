@@ -7,6 +7,7 @@ import MVC.Models.SnakeModel;
 /**
  * The MusicController class manages the background music for the game.
  * It operates in its own thread to ensure that music playback does not interfere with the game's main thread.
+ * @author Archie Blaber
  */
 
 public class MusicController extends Thread{

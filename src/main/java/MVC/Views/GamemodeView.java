@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 /**
  * The GamemodeView class is responsible for displaying the game mode selection screen in the game.
  * It loads and sets up the view from an FXML file and displays it on the given stage.
+ * @author Archie Blaber
  */
 public class GamemodeView {
 

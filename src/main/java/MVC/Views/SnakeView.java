@@ -15,6 +15,7 @@ import java.awt.*;
 /**
  * The SnakeView class extends Canvas and is responsible for rendering the snake model on the canvas in the game.
  * It provides methods to draw the snake's body and head, as well as the game score.
+ * @author Archie Blaber
  */
 public class SnakeView extends Canvas {
 

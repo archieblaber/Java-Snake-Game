@@ -21,6 +21,7 @@ import java.io.IOException;
 /**
  * The LeaderboardController class is responsible for managing the leaderboard views in the game.
  * It handles the display of player scores across different difficulty levels (easy, medium, hard).
+ * @author Archie Blaber
  */
 public class LeaderboardController {
 

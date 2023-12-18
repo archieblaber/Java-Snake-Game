@@ -11,6 +11,7 @@ import java.io.InputStream;
 /**
  * The GameUtil class provides utility methods for handling game-related operations,
  * such as loading and rotating images.
+ * @author Archie Blaber-modified
  */
 public class GameUtil {
 

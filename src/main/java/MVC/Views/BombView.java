@@ -6,6 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 /**
  * The BombView class is responsible for rendering the bomb model on the canvas.
  * It provides the functionality to display the bomb in the game using graphical context.
+ * @author Archie Blaber
  */
 public class BombView {
     private BombModel bombModel;

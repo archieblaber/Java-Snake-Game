@@ -12,6 +12,7 @@ import java.io.IOException;
 /**
  * The MenuView class extends Application and is responsible for displaying the main menu screen in the game.
  * It loads and sets up the view from an FXML file and displays it on the given stage.
+ * @author Archie Blaber
  */
 public class MenuView extends Application {
 
