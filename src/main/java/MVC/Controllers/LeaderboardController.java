@@ -32,7 +32,7 @@ public class LeaderboardController {
     private TableColumn<LeaderboardModel, String> usernameColEasy;
 
     @FXML
-    private TableColumn<LeaderboardModel, String> scoreColEasy;
+    private TableColumn<LeaderboardModel, Integer> scoreColEasy;
 
     @FXML
     private TableView<LeaderboardModel> tableViewMedium;
@@ -41,7 +41,7 @@ public class LeaderboardController {
     private TableColumn<LeaderboardModel, String> usernameColMedium;
 
     @FXML
-    private TableColumn<LeaderboardModel, String> scoreColMedium;
+    private TableColumn<LeaderboardModel, Integer> scoreColMedium;
 
     @FXML
     private TableView<LeaderboardModel> tableViewHard;
@@ -50,7 +50,7 @@ public class LeaderboardController {
     private TableColumn<LeaderboardModel, String> usernameColHard;
 
     @FXML
-    private TableColumn<LeaderboardModel, String> scoreColHard;
+    private TableColumn<LeaderboardModel, Integer> scoreColHard;
 
 
     String line, splitOn = ",";
@@ -71,7 +71,7 @@ public class LeaderboardController {
 
         // for each cell in usernameCol, get the value from leaderboardModel that is associated with that call using usernameColValue()
         usernameColEasy.setCellValueFactory(cellData -> cellData.getValue().usernameColValue());
-        scoreColEasy.setCellValueFactory(cellData -> cellData.getValue().scoreColValue());
+        scoreColEasy.setCellValueFactory(cellData -> cellData.getValue().scoreColValue().asObject());
         usernameColEasy.setStyle("-fx-font-family: 'Press Start 2P Regular'; -fx-font-size: 14.0;");
 
 
@@ -79,14 +79,14 @@ public class LeaderboardController {
         tableViewEasy.setItems(dataEasy);
 
         usernameColMedium.setCellValueFactory(cellData -> cellData.getValue().usernameColValue());
-        scoreColMedium.setCellValueFactory(cellData -> cellData.getValue().scoreColValue());
+        scoreColMedium.setCellValueFactory(cellData -> cellData.getValue().scoreColValue().asObject());
         usernameColMedium.setStyle("-fx-font-family: 'Press Start 2P Regular'; -fx-font-size: 14.0;");
 
 
         tableViewMedium.setItems(dataMedium);
 
         usernameColHard.setCellValueFactory(cellData -> cellData.getValue().usernameColValue());
-        scoreColHard.setCellValueFactory(cellData -> cellData.getValue().scoreColValue());
+        scoreColHard.setCellValueFactory(cellData -> cellData.getValue().scoreColValue().asObject());
         usernameColHard.setStyle("-fx-font-family: 'Press Start 2P Regular'; -fx-font-size: 14.0;");
 
 
@@ -100,7 +100,7 @@ public class LeaderboardController {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathEasy))) {
             while ((line = br.readLine()) != null) {
                 String[] row = line.split(splitOn);
-                LeaderboardModel lbModel = new LeaderboardModel(row[0], row[1]);
+                LeaderboardModel lbModel = new LeaderboardModel(row[0], Integer.parseInt(row[1].trim()));
                 dataEasy.add(lbModel);
 
             }
@@ -116,7 +116,7 @@ public class LeaderboardController {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathMedium))) {
             while ((line = br.readLine()) != null) {
                 String[] row = line.split(splitOn);
-                LeaderboardModel lbModel = new LeaderboardModel(row[0], row[1]);
+                LeaderboardModel lbModel = new LeaderboardModel(row[0], Integer.parseInt(row[1].trim()));
                 dataMedium.add(lbModel);
 
             }
@@ -132,7 +132,7 @@ public class LeaderboardController {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathHard))) {
             while ((line = br.readLine()) != null) {
                 String[] row = line.split(splitOn);
-                LeaderboardModel lbModel = new LeaderboardModel(row[0], row[1]);
+                LeaderboardModel lbModel = new LeaderboardModel(row[0], Integer.parseInt(row[1].trim()));
                 dataHard.add(lbModel);
 
             }

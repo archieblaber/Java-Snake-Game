@@ -1,5 +1,7 @@
 package MVC.Models;
 
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
@@ -10,7 +12,7 @@ import javafx.beans.property.StringProperty;
  */
 public class LeaderboardModel {
     private final SimpleStringProperty username; // Observable property for username
-    private final SimpleStringProperty score; // Observable property for score
+    private final SimpleIntegerProperty score; // Observable property for score
 
     /**
      * Constructs a LeaderboardModel with specified username and score.
@@ -18,9 +20,9 @@ public class LeaderboardModel {
      * @param c1 The username associated with a leaderboard entry.
      * @param c2 The score associated with a leaderboard entry.
      */
-    public LeaderboardModel(String c1, String c2) {
+    public LeaderboardModel(String c1, Integer c2) {
         this.username = new SimpleStringProperty(c1);
-        this.score = new SimpleStringProperty(c2);
+        this.score = new SimpleIntegerProperty(c2);
     }
 
     /**
@@ -37,7 +39,7 @@ public class LeaderboardModel {
      *
      * @return The observable property for the score.
      */
-    public StringProperty scoreColValue() {
+    public IntegerProperty scoreColValue() {
         return score;
     }
 }
