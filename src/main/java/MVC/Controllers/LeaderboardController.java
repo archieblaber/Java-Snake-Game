@@ -17,6 +17,12 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
+
+/**
+ * The LeaderboardController class is responsible for managing the leaderboard views in the game.
+ * It handles the display of player scores across different difficulty levels (easy, medium, hard).
+ * @author Archie Blaber
+ */
 public class LeaderboardController {
 
     @FXML
@@ -54,7 +60,9 @@ public class LeaderboardController {
     ObservableList<LeaderboardModel> dataHard = FXCollections.observableArrayList();
 
 
-
+    /**
+     * Initialises the leaderboard controller. This method sets up the table views and loads the leaderboard data for each difficulty level.
+     */
     public void initialise() {
         loadDataEasy();
         loadDataMedium();
@@ -85,6 +93,9 @@ public class LeaderboardController {
         tableViewHard.setItems(dataHard);
     }
 
+    /**
+     * Loads the leaderboard data for the easy difficulty level and fills in the table view.
+     */
     private void loadDataEasy() {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathEasy))) {
             while ((line = br.readLine()) != null) {
@@ -98,6 +109,9 @@ public class LeaderboardController {
         }
     }
 
+    /**
+     * Loads the leaderboard data for the medium difficulty level and fills in the table view.
+     */
     private void loadDataMedium() {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathMedium))) {
             while ((line = br.readLine()) != null) {
@@ -111,6 +125,9 @@ public class LeaderboardController {
         }
     }
 
+    /**
+     * Loads the leaderboard data for the hard difficulty level and populates the respective table view.
+     */
     private void loadDataHard() {
         try (BufferedReader br = new BufferedReader(new FileReader(GameModel.csvFilePathHard))) {
             while ((line = br.readLine()) != null) {
@@ -124,6 +141,13 @@ public class LeaderboardController {
         }
     }
 
+    /**
+     * Handles the action when the back button is clicked.
+     * Transitions back to the main menu view.
+     *
+     * @param actionEvent The event triggered by clicking the back button.
+     * @throws IOException If an input/output error occurs.
+     */
     public void backButtonClicked(ActionEvent actionEvent) throws IOException {
         new MenuView().start(Main.primaryStage);
     }

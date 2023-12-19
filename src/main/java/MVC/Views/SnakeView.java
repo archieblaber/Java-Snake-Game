@@ -12,17 +12,31 @@ import javafx.scene.text.FontWeight;
 
 import java.awt.*;
 
+/**
+ * The SnakeView class extends Canvas and is responsible for rendering the snake model on the canvas in the game.
+ * It provides methods to draw the snake's body and head, as well as the game score.
+ * @author Archie Blaber
+ */
 public class SnakeView extends Canvas {
 
     private final SnakeModel snakeModel;
 
+    /**
+     * Constructs a SnakeView with a specific SnakeModel.
+     * This view will be responsible for rendering the provided SnakeModel.
+     *
+     * @param snakeModel The SnakeModel to be rendered by this view.
+     */
     public SnakeView(SnakeModel snakeModel) {
         this.snakeModel = snakeModel;
     }
 
-
-
-
+    /**
+     * Draws the body of the snake on the canvas.
+     * Renders each segment of the snake body at the positions stored in the bodyPoints list.
+     *
+     * @param g The GraphicsContext of the canvas on which the snake body is to be drawn.
+     */
     public void drawBody(GraphicsContext g)
     {
         int length = SnakeModel.bodyPoints.size() - 1 - snakeModel.getNum();
@@ -34,6 +48,12 @@ public class SnakeView extends Canvas {
         }
     }
 
+    /**
+     * Draws the entire snake on the canvas, including its head and body.
+     * Manages the snake body points and renders the snake based on its current position.
+     *
+     * @param g The GraphicsContext of the canvas on which the snake is to be drawn.
+     */
     public void draw(GraphicsContext g)
     {
 
@@ -55,6 +75,12 @@ public class SnakeView extends Canvas {
      //   move();
     }
 
+    /**
+     * Draws the game score on the canvas.
+     * Displays the current score of the game in a styled font.
+     *
+     * @param g The GraphicsContext of the canvas on which the score is to be drawn.
+     */
     public void drawScore(GraphicsContext g) {
         g.setFont(Font.font("Sans-serif", FontWeight.BOLD, 30));
         g.setFill(Color.MAGENTA);

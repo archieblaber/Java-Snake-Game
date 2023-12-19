@@ -1,9 +1,13 @@
-package MVC.Views;
+package MVC;
 
 import MVC.Controllers.MenuController;
 import MVC.Controllers.MusicController;
 import MVC.Controllers.GameController;
 import MVC.Models.*;
+import MVC.Views.ExplosionView;
+import MVC.Views.FoodView;
+import MVC.Views.MenuView;
+import MVC.Views.SnakeView;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -12,20 +16,25 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 
-public class GameView extends Application {
+/**
+ * The GameStart class extends Application and is responsible for initialising and starting the Snake game.
+ * It sets up the game model, views, and controllers, and starts the game loop.
+ * @author Archie Blaber
+ */
+public class GameStart extends Application {
 
     SnakeModel snakeModel;
-    FoodModel foodModel;
     SnakeView snakeView;
-    FoodView foodView;
     GameController gameController;
-    MusicModel musicModel;
     MusicController musicController;
-    MenuController menuController;
     ExplosionModel explosionModel;
     ExplosionView explosionView;
 
-
+    /**
+     * Initialises the game with the specified difficulty level.
+     *
+     * @param difficulty The difficulty level of the game (1 for easy, 2 for medium, 3 for hard).
+     */
     public void init(Integer difficulty){
         if (difficulty == 1) {
             snakeModel = new SnakeModel(100, 100);
@@ -44,6 +53,13 @@ public class GameView extends Application {
         }
     }
 
+    /**
+     * Starts the game on the provided stage.
+     * This method sets up the game scene, initialises controllers, and starts the game loop.
+     *
+     * @param stage The primary stage for the game.
+     * @throws Exception If an error occurs during loading the FXML file or setting up the game.
+     */
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(MenuView.class.getResource("game-view.fxml"));
@@ -84,6 +100,10 @@ public class GameView extends Application {
 
     }
 
+    /**
+     * The startGameLoop class extends AnimationTimer and represents the main game loop.
+     * It handles the rendering and updates of the game at each frame.
+     */
     public class startGameLoop extends AnimationTimer {
 
         private final GraphicsContext g;
@@ -91,10 +111,21 @@ public class GameView extends Application {
         private long lastFrameTime = 0;
        // SnakeController snakeController = new SnakeController();
 
+        /**
+         * Constructs a new game loop with a specified GraphicsContext.
+         *
+         * @param g The GraphicsContext used for rendering the game.
+         */
         public startGameLoop(GraphicsContext g) {
             this.g = g;
         }
 
+        /**
+         * The main game loop method called in each frame of the animation.
+         * It handles game rendering and updates based on the game state.
+         *
+         * @param l The timestamp of the current frame given in nanoseconds.
+         */
         @Override
         public void handle(long l) {
             if (!snakeModel.isPaused()) {
@@ -138,6 +169,9 @@ public class GameView extends Application {
 
 
         }
+        /**
+         * Stops the game loop.
+         */
         public void stop() {
             super.stop();
         }

@@ -8,42 +8,38 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * The ExplosionView class is responsible for rendering the explosion animation in the game.
+ * It uses an ExplosionModel to determine the current frame of the animation and displays it on the canvas.
+ * @author Archie Blaber
+ */
 public class ExplosionView {
     ExplosionModel explosionModel;
     GraphicsContext g;
 
-
+    /**
+     * Initialises the ExplosionView with the given ExplosionModel and GraphicsContext.
+     * Sets up the view to render explosion animations.
+     *
+     * @param explosionModel The model containing the explosion animation data.
+     * @param g The GraphicsContext on which the explosion will be rendered.
+     * @throws Exception If an error occurs during initialisation.
+     */
     public void init(ExplosionModel explosionModel, GraphicsContext g) throws Exception {
         this.g = g;
         this.explosionModel = explosionModel;
     }
 
 
-    public void start(double x, double y) {
-
-        explosionModel.setCurrentFrame(0);
-        AnimationTimer animationTimer = new AnimationTimer() {
-            private long lastFrameTime = 0;
-
-            @Override
-            public void handle(long now) { // now is a parameter that represents the current timestamp in nanoseconds
-                // now - lastFrameTime calculates the amount of time since the last frame in nanoseconds
-                if (now - lastFrameTime > ExplosionModel.FRAME_DURATION_MILLIS * 1_000_000) {
-                    renderExplosionFrame(g, x, y, true);
-                    lastFrameTime = now;
-                    if (explosionModel.getCurrentFrame() >= 28) {
-                        System.out.println("hello");
-                        stop();
-                    }
-                }
-            }
-        };
-        animationTimer.start();
-
-    }
-
-
-
+    /**
+     * Renders a single frame of the explosion animation at the specified coordinates.
+     * If 'next' is true, advances to the next frame in the animation sequence.
+     *
+     * @param gc The GraphicsContext on which to draw the explosion frame.
+     * @param coordX The X coordinate where the explosion should be drawn.
+     * @param coordY The Y coordinate where the explosion should be drawn.
+     * @param next Whether to advance to the next frame in the animation.
+     */
     public void renderExplosionFrame(GraphicsContext gc, double coordX, double coordY, boolean next) {
 
         int columnIndex = explosionModel.getCurrentFrame() % ExplosionModel.SPRITESHEET_COLUMNS;

@@ -26,7 +26,16 @@ import java.io.IOException;
 import static java.lang.Math.abs;
 import static java.lang.Math.absExact;
 
+/**
+ * The GameController class is responsible for managing the game logic and interactions in the MVC architecture.
+ * It handles user inputs, game state updates, and rendering of the game view.
+ *
+ * @author Archie Blaber
+ */
+
 public class GameController {
+
+
     @FXML
     public Button backButton;
     public AnchorPane pauseMenu;
@@ -57,6 +66,15 @@ public class GameController {
     ExplosionView explosionView;
 
 
+    /**
+     * Initialises the game controller with the necessary models and views.
+     * Sets up the game based on the difficulty level and initialises game components like food, bombs, etc.
+     *
+     * @param snakeModel       The model representing the snake in the game.
+     * @param snakeView        The view responsible for rendering the snake.
+     * @param musicController  The controller handling the game's music.
+     * @param explosionView    The view responsible for rendering explosions.
+     */
     public void init(SnakeModel snakeModel, SnakeView snakeView, MusicController musicController, ExplosionView explosionView) {
         this.snakeModel = snakeModel;
         this.snakeView = snakeView;
@@ -83,6 +101,11 @@ public class GameController {
 
     }
 
+    /**
+     * Renders the game's current state to the screen. This includes the snake, food, bombs, and other game elements.
+     * Also calls functions which perform a variety of checks such as has the snake eaten itself, has it hit a bomb etc.
+     * @param g The graphics context used for rendering.
+     */
     public void paint(GraphicsContext g) {
 
         g.drawImage(GameModel.currentBackground, 0, 0);
@@ -130,13 +153,14 @@ public class GameController {
         snakeView.drawScore(g);
     }
 
+    /**
+     * Adds a new bomb to the game at a random location.
+     */
     public void addBomb() {
         boolean added = false;
         while (!added) {
             BombModel bomb = new BombModel();
             if ((abs(snakeModel.getX() - bomb.getX()) < 100 && abs(snakeModel.getY() - bomb.getY()) < 100) || (abs(foodModel.getY() - bomb.getY()) < 30 && abs(snakeModel.getX() - bomb.getX()) < 30)) {
-                System.out.println("skipped");
-                continue;
             } else {
                 bombModel = bomb;
                 added = true;
@@ -144,7 +168,9 @@ public class GameController {
         }
     }
 
-
+    /**
+     * Writes the current game score and player data to a CSV file.
+     */
     public void writeToCSV() {
         String path;
         if (snakeModel.getDifficulty() == 1) {
@@ -163,6 +189,9 @@ public class GameController {
         }
     }
 
+    /**
+     * Updates the position of the snake based on its current direction.
+     */
     public void moveSnake() {
         // láta kvikindið hreyfa sig
         if (snakeModel.isUp()) {
@@ -177,17 +206,26 @@ public class GameController {
 
     }
 
+    /**
+     * Checks the current status of the snake, including whether it has eaten itself or gone out of bounds.
+     * Updates the game state accordingly.
+     */
     public void checkSnakeStatus() {
         if (!snakeModel.checkNotEatenBody() || !snakeModel.checkNotOOB()) {
             snakeModel.setActive(false);
         }
     }
 
-
+    /**
+     * Determines if the snake has collided with a bomb.
+     * Adjusts the snake's length and score if a collision occurs, and handles game state changes.
+     *
+     * @return true if the snake has hit a bomb, false otherwise.
+     */
     public boolean hasHitBomb() {
 
-        if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.active && snakeModel.active) {
-            bombModel.active = false;
+        if (snakeModel.getRectangle().intersects(bombModel.getRectangle()) && bombModel.isActive() && snakeModel.isActive()) {
+            bombModel.setActive(false);
             if (snakeModel.getLength() > 3) {
                 snakeModel.setLength(snakeModel.getLength() - 3);
                 snakeModel.setScore(snakeModel.getScore() - 30);
@@ -200,15 +238,25 @@ public class GameController {
         }
     }
 
+    /**
+     * Checks if the snake has eaten food.
+     * Updates the snake's length and score accordingly.
+     */
     public void hasEatenFood() {
 
-        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.active && snakeModel.active) {
-            foodModel.active = false;
+        if (snakeModel.getRectangle().intersects(foodModel.getRectangle()) && foodModel.isActive() && snakeModel.isActive()) {
+            foodModel.setActive(false);
             snakeModel.setLength(snakeModel.getLength() + 1);
             snakeModel.setScore(snakeModel.getScore() + 10);
         }
     }
 
+    /**
+     * Handles key press events to control the snake's movement.
+     * Ensures that the snake cannot move in the opposite direction to its current motion.
+     *
+     * @param e The key event triggered by the user's input.
+     */
     public void keyPressed(KeyEvent e) {
         // athugaðu lykilinn
         KeyCode keyCode = e.getCode();
@@ -272,11 +320,23 @@ public class GameController {
         e.consume();
     }
 
-
+    /**
+     * Handles the action when the back button is clicked.
+     * Transitions the game back to the main menu.
+     *
+     * @param actionEvent The event triggered by clicking the back button.
+     * @throws IOException If an input/output error occurs.
+     */
     public void backButtonClicked(ActionEvent actionEvent) throws IOException {
         new MenuView().start(Main.primaryStage);
     }
 
+    /**
+     * Resumes the game from a paused state when the resume button is clicked.
+     *
+     * @param actionEvent The event triggered by clicking the resume button.
+     * @throws Exception If an error occurs during the game's state transition.
+     */
     public void resumeButtonClicked(ActionEvent actionEvent) throws Exception {
         snakeModel.setPaused(false);
         canvas.setEffect(null);
@@ -284,6 +344,13 @@ public class GameController {
         pauseButton.setVisible(true);
     }
 
+    /**
+     * Restarts the game when the restart button is clicked.
+     * Resets the game state and transitions to the game mode view.
+     *
+     * @param actionEvent The event triggered by clicking the restart button.
+     * @throws Exception If an error occurs during the game's restart process.
+     */
     public void restartButtonClicked(ActionEvent actionEvent) throws Exception {
         snakeModel.setActive(false);
         snakeModel.setEnd(true);
@@ -292,6 +359,13 @@ public class GameController {
         new GamemodeView().start(Main.primaryStage);
     }
 
+    /**
+     * Handles the action when the menu button is clicked.
+     * Transitions the game back to the main menu and stops the game.
+     *
+     * @param actionEvent The event triggered by clicking the menu button.
+     * @throws IOException If an input/output error occurs.
+     */
     public void menuButtonClicked(ActionEvent actionEvent) throws IOException {
         snakeModel.setActive(false);
         snakeModel.setEnd(true);
@@ -299,12 +373,22 @@ public class GameController {
         new MenuView().start(Main.primaryStage);
     }
 
+    /**
+     * Unmutes the game's music when the unmute icon is clicked.
+     *
+     * @param mouseEvent The event triggered by clicking the unmute icon.
+     */
     public void handleUnmute(MouseEvent mouseEvent) {
         GameModel.setMusicPlaying(true);
         mutedImage.setVisible(false);
         unmutedImage.setVisible(true);
     }
 
+    /**
+     * Mutes the game's music when the mute icon is clicked.
+     *
+     * @param mouseEvent The event triggered by clicking the mute icon.
+     */
     public void handleMute(MouseEvent mouseEvent) {
         GameModel.setMusicPlaying(false);
         mutedImage.setVisible(true);
@@ -312,6 +396,12 @@ public class GameController {
         musicController.stopMusic();
     }
 
+    /**
+     * Pauses the game when the pause icon is clicked.
+     * Applies a blur effect to the game canvas and displays the pause menu.
+     *
+     * @param mouseEvent The event triggered by clicking the pause icon.
+     */
     public void handlePause(MouseEvent mouseEvent) {
         canvas.setEffect(blur);
         snakeModel.setPaused(true);
