@@ -109,7 +109,6 @@ public class GameStart extends Application {
         private final GraphicsContext g;
         double x = 0, y = 0;
         private long lastFrameTime = 0;
-       // SnakeController snakeController = new SnakeController();
 
         /**
          * Constructs a new game loop with a specified GraphicsContext.

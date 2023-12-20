@@ -11,8 +11,8 @@ import javafx.beans.property.StringProperty;
  * @author Archie Blaber
  */
 public class LeaderboardModel {
-    private final SimpleStringProperty username; // Observable property for username
-    private final SimpleIntegerProperty score; // Observable property for score
+    private final SimpleStringProperty username;
+    private final SimpleIntegerProperty score;
 
     /**
      * Constructs a LeaderboardModel with specified username and score.

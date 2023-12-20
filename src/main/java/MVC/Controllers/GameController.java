@@ -109,7 +109,6 @@ public class GameController {
     public void paint(GraphicsContext g) {
 
         g.drawImage(GameModel.currentBackground, 0, 0);
-        // Ákveða stöðu leiksins.
         if (snakeModel.isActive()) {
             checkSnakeStatus();
             snakeView.draw(g);
@@ -193,7 +192,6 @@ public class GameController {
      * Updates the position of the snake based on its current direction.
      */
     public void moveSnake() {
-        // láta kvikindið hreyfa sig
         if (snakeModel.isUp()) {
             snakeModel.setY(snakeModel.getY() - snakeModel.getSpeed_XY());
         } else if (snakeModel.isDown()) {
@@ -258,7 +256,6 @@ public class GameController {
      * @param e The key event triggered by the user's input.
      */
     public void keyPressed(KeyEvent e) {
-        // athugaðu lykilinn
         KeyCode keyCode = e.getCode();
 
         switch (keyCode) {

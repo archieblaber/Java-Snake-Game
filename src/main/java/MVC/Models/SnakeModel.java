@@ -24,7 +24,7 @@ public class SnakeModel {
 
     private int speed_XY;
     private int length;
-    private int num; // ?
+    private int num;
     private int score = 0;
     private int x;
     private int y;

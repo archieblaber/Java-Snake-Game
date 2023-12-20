@@ -18,7 +18,6 @@ public class Main extends Application {
 
     public static Stage primaryStage;
     public static final GameModel gameModel = GameModel.getInstance();
-   // SettingsView settingsView = new SettingsView();
 
     /**
      * The main method that launches the JavaFX application.

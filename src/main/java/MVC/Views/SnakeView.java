@@ -72,7 +72,6 @@ public class SnakeView extends Canvas {
         g.drawImage(SnakeModel.getNewImgSnakeHead(), snakeModel.getX(), snakeModel.getY());
         drawBody(g);
 
-     //   move();
     }
 
     /**
